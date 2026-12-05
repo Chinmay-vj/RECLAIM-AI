@@ -1,0 +1,16 @@
+{
+  "project_root": "E:\\RECLAIM-AI",
+  "workspace_root": "C:\\RECLAIM-AI-Workspace",
+  "paths": {
+    "logs": "logs",
+    "experiments": "experiments",
+    "checkpoints": "models/checkpoints"
+  },
+  "seed": 42,
+  "device": "auto",
+  "logging": {
+    "level": "INFO",
+    "max_bytes": 10485760,
+    "backup_count": 5
+  }
+}

@@ -1,0 +1,8 @@
+# Core YAML support; default.yaml is JSON-compatible YAML for dependency-free bootstrap.
+PyYAML==6.0.2
+
+# Install PyTorch separately using the wheel matching the local CUDA/driver setup.
+# The current verified environment uses Python 3.11 and torch 2.11.0+cu128.
+# No packages are installed by this foundation.
+
+# Tests use the Python standard-library unittest runner; pytest is optional.
