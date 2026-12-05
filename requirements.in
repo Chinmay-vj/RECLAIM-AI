@@ -1,5 +1,13 @@
-# Core YAML support; default.yaml is JSON-compatible YAML for dependency-free bootstrap.
-PyYAML==6.0.2
+# Dataset audit image decoding, hashes, and YAML metadata.
+Pillow==13.0.0
+numpy==2.4.6
+PyYAML==6.0.4
+
+# Scientific discovery HTTP transport and document validation.
+requests>=2.34.2,<3
+urllib3>=2.8,<3
+pypdf>=6,<7
+PyMuPDF>=1.26,<2
 
 # Install PyTorch separately using the wheel matching the local CUDA/driver setup.
 # The current verified environment uses Python 3.11 and torch 2.11.0+cu128.

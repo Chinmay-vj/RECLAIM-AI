@@ -1,0 +1,28 @@
+schema_version: 1
+datasets:
+  laptop_components_v4:
+    kind: classification
+    root: datasets/raw/classification/laptop_components_v4
+    layout: laptop_components
+  etid_v1:
+    kind: classification
+    root: datasets/raw/classification/etid_v1/ETID
+    layout: class_folders
+  etid_v2:
+    kind: classification
+    root: datasets/raw/classification/etid_v2/ETID_v2
+    layout: class_folders
+  electrocom61:
+    inactive_reason: Downloaded dataset contains no image or annotation files.
+    kind: detection
+    root: datasets/raw/detection/electrocom61
+    layout: yolo
+  pcb_component_hr:
+    kind: detection
+    root: datasets/raw/detection/pcb_component_hr
+    layout: yolo
+    source_url: https://huggingface.co/datasets/ParsaVictor/pcb-component-detection
+  pcb_dslr:
+    kind: pcb_photographs
+    root: datasets/raw/shared/pcb_dslr
+    layout: pcb_dslr

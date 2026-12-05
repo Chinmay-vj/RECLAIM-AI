@@ -1,0 +1,19 @@
+pcb_component_hr:
+  source_url: https://huggingface.co/datasets/ParsaVictor/pcb-component-detection
+  author: ParsaVictor
+  local_evidence: [README.md, LICENSE.md, data.yaml]
+  dataset_license: research-use-mixed-sources
+  permitted_uses: [research, education, internal engineering]
+  commercial_use_and_redistribution: Contact the author through Hugging Face.
+  original_images: Full-resolution PCB photographs re-annotated by the author. The README references a low-resolution Roboflow export without identifying its dataset or assigning upstream sources to photographs.
+  unresolved_provenance: Original photographers, source collections, per-image licences, and physical-board mappings are unverified.
+  revision: Upstream main branch. The local copy has no verified commit ID or release version.
+pcb_dslr:
+  source_url: https://cvl.tuwien.ac.at/research/cvl-databases/pcb-dslr-dataset/
+  authors: [Christopher Pramerdorfer, Martin Kampel]
+  published: 2015
+  dataset_terms: Non-commercial research use. Cite the dataset paper, DOI 10.1109/MVA.2015.7153209.
+  source_format_reference: https://raw.githubusercontent.com/cpra/mva15/master/api/python/pcb_dataset.py
+  annotation_format: The author's API reads the first five fields as the original-image center x and y in pixels, rectangle width and height in pixels, and OpenCV RotatedRect angle. Remaining fields are optional text. Its visualizer passes the angle directly to OpenCV BoxPoints.
+  remaining_verification: Before future conversion, compare representative local rows against the author's BoxPoints overlays on their corresponding raw photographs to validate rendering with the chosen OpenCV version, including angle sign and width/height axis order.
+  evaluation_status: Candidate for real-world IC evaluation subject to source independence.

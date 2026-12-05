@@ -1,0 +1,59 @@
+laptop_components_v4:
+  version: "4"
+  source_url: https://data.mendeley.com/datasets/pwctygncrj/4
+  doi: 10.17632/pwctygncrj.4
+  release_terms: CC BY 4.0
+  attribution: Cite Hasan et al. and the versioned dataset DOI, include the license and identify modifications.
+  evidence_file: datasets/raw/classification/laptop_components_v4/laptop_components_v4/Readme.pdf
+  blocker: The local raw count agrees but the augmented snapshot differs from the release descriptions. Match the selected local originals to the official V4 files or obtain written confirmation.
+  training_rights: CONDITIONAL
+  publication: CONDITIONAL
+  redistribution: CONDITIONAL
+  commercial: CONDITIONAL
+etid_v1:
+  version: "1"
+  source_url: https://data.mendeley.com/datasets/bndsgcspbx/1
+  doi: 10.17632/bndsgcspbx.1
+  release_terms: CC BY 4.0 as listed by Mendeley; upstream terms apply to contributed third-party images.
+  attribution: Cite Sayed et al. and the version DOI, and preserve upstream credits and applicable notices.
+  blocker: Establish per-image upstream source and license mapping for the retained V1 images or restrict use to a verified authorised subset.
+  training_rights: CONDITIONAL
+  publication: CONDITIONAL
+  redistribution: BLOCKED
+  commercial: BLOCKED
+etid_v2:
+  version: "2"
+  source_url: https://data.mendeley.com/datasets/bndsgcspbx/2
+  doi: 10.17632/bndsgcspbx.2
+  release_terms: CC BY 4.0 as listed by Mendeley; the local README explicitly preserves original source licenses.
+  evidence_file: datasets/raw/classification/etid_v2/ETID_v2/README.txt
+  attribution: Cite Sayed et al. and the version DOI, plus each relevant upstream contributor, license and notice.
+  blocker: Link each selected image to the kiosk or documented original source and verify its use terms; the local README lists sources without a per-image map.
+  training_rights: CONDITIONAL
+  publication: CONDITIONAL
+  redistribution: BLOCKED
+  commercial: BLOCKED
+pcb_component_hr:
+  version: "Unpinned local copy of upstream main"
+  source_url: https://huggingface.co/datasets/ParsaVictor/pcb-component-detection
+  license_url: https://huggingface.co/datasets/ParsaVictor/pcb-component-detection/blob/main/LICENSE.md
+  release_terms: Local curator terms cover research, education and internal engineering; upstream image rights remain unresolved.
+  evidence_file: datasets/raw/detection/pcb_component_hr/LICENSE.md
+  attribution: Credit ParsaVictor for reannotation and identify and credit upstream photograph rights holders.
+  blocker: Obtain a pinned revision and per-image provenance with permission covering intended use, or exclude unresolved photographs. Contact the author for redistribution or commercial permission and confirm upstream rights.
+  training_rights: CONDITIONAL
+  publication: CONDITIONAL
+  redistribution: BLOCKED
+  commercial: BLOCKED
+pcb_dslr:
+  version: "2015 release"
+  source_url: https://cvl.tuwien.ac.at/research/cvl-databases/pcb-dslr-dataset/
+  doi: 10.1109/MVA.2015.7153209
+  release_terms: Non-commercial research use under TU Wien terms.
+  attribution: Cite Pramerdorfer and Kampel, MVA 2015.
+  blocker: Obtain express permission for redistribution or commercial use. Validate IC overlays and independent board identity before external evaluation.
+  training_rights: READY
+  publication: CONDITIONAL
+  redistribution: BLOCKED
+  commercial: BLOCKED
+

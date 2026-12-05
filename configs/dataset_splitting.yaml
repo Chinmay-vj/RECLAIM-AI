@@ -1,0 +1,13 @@
+schema_version: 1
+seed: 42
+ratios:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+rare_detection_ids: [6, 8, 10]
+classification_source_class_blocks: [laptop_components_v4]
+max_review_component_samples: 12
+detection_alias_evidence:
+  maximum_phash_distance: 2
+  maximum_origin_difference_px: 4
+  minimum_distinct_matching_origins: 2

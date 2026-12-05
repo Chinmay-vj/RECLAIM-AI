@@ -1,0 +1,25 @@
+schema_version: 1
+cache_ttl_hours: 720
+knowledge_base: knowledge_base
+cache: preprocessing_cache/scientific_discovery/evidence.sqlite3
+max_pdfs: 5
+max_declarations: 3
+max_calls: 20
+max_pages: 80
+passage_characters: 850
+ollama:
+  endpoint: http://localhost:11434
+  model: deepseek-r1:8b
+  model_revision: deepseek-r1:8b
+  num_ctx: 4096
+  num_predict: 2048
+  temperature: 0.1
+  think: true
+  timeout: 120
+  retries: 0
+  unload: true
+declarations:
+  - {part: BCP56-10-Q, url: "https://www.nexperia.com/chemical-content/BCP56-10-Q.html", component_class: transistor}
+  - {part: BCP56-16-Q, url: "https://www.nexperia.com/chemical-content/BCP56-16-Q.html", component_class: transistor}
+  - {part: BCP56-10H, url: "https://www.nexperia.com/chemical-content/BCP56-10H.html", component_class: transistor}
+

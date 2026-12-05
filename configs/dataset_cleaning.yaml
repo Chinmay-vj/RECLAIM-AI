@@ -1,0 +1,14 @@
+schema_version: 1
+preferred_classification_sources: [etid_v2, etid_v1, laptop_components_v4]
+boundary_tolerance: "0.000001"
+classification_secondary_pair_limit: 64
+review_sheet_columns: 4
+dslr_resize_mean_rgb_error_max: 2.0
+# IDs refer to the sorted Phase 2.3 empty-label snapshot and are ignored if it changes.
+empty_label_thumbnail_review:
+  snapshot_sha256: 182209d9e03207712b554cf8ca1b2b94bd3c8727276c3745bf8164bb4b2aecbe
+  potentially_unlabelled_component: [1, 2, 23, 62, 103, 108, 115, 168]
+  ambiguous_board_edge_or_object: [11, 14, 15, 29, 58, 89, 99, 106, 131, 146, 166]
+near_thumbnail_review:
+  snapshot_sha256: 50c4d09998a48e901ba6e5a54c9cc738cc37456aefbd4ff688277cbadd712fa6
+  possible_different_views_of_same_object: [7, 15, 16]

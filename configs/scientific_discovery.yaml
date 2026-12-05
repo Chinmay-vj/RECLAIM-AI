@@ -1,0 +1,44 @@
+schema_version: 1
+cache_ttl_hours: 168
+paths:
+  knowledge_base: knowledge_base
+  cache: preprocessing_cache/scientific_discovery/discovery.sqlite3
+limits:
+  max_queries: 22
+  max_results_per_provider: 20
+  max_pages: 3
+  page_size: 20
+  max_downloads: 20
+  max_file_mb: 30
+  max_download_mb: 200
+http:
+  timeout: 15
+  retries: 2
+  max_retry_wait: 30
+ollama:
+  endpoint: http://localhost:11434
+  model: deepseek-r1:8b
+  num_ctx: 4096
+  num_predict: 2048
+  temperature: 0.1
+  think: true
+  timeout: 120
+  retries: 1
+  unload: true
+providers:
+  openalex: {enabled: true, interval: 1.1, concurrency: 1, daily_requests: 80}
+  crossref: {enabled: true, interval: 1.1, concurrency: 1}
+  semantic_scholar: {enabled: true, interval: 1.1, concurrency: 1}
+  europe_pmc: {enabled: true, interval: 1.1, concurrency: 1}
+  unpaywall: {enabled: true, interval: 1.1, concurrency: 1, daily_requests: 100000}
+ranking:
+  pcb: 5
+  component: 4
+  target_metal: 3
+  quantitative: 5
+  mass: 3
+  supplement: 2
+  equipment: 2
+  irrelevant: -9
+  retracted: -20
+

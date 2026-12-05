@@ -1,0 +1,191 @@
+schema_version: 1
+classification_classes:
+  0: pcb_assembly
+  1: discrete_electronic_component
+  2: complete_electronic_device
+  3: other_electronic_waste
+source_roles:
+  etid_v1: supplementary_pending_deduplication
+  etid_v2: primary_etid
+  laptop_components_v4: complementary
+source_classes:
+  etid_v1:
+    "Battery": [3,"Battery category; one small rectangular sample merits label quality review."]
+    "Cable": [3,"Cable and attached adaptor assemblies are unsupported waste."]
+    "Keyboard": [2,"Standalone keyboard peripherals."]
+    "Laptop": [2,"Complete laptops photographed open and closed."]
+    "Mobile": [2,"Enclosed mobile phones."]
+    "Mouse": [2,"Standalone computer mice."]
+    "PCB": [0,"Exposed populated boards and modules."]
+  etid_v2:
+    "Battery": [3,"Standalone batteries."]
+    "Blood Pressure Monitor": [2,"Enclosed digital instruments."]
+    "Cable": [3,"Loose cables and harnesses."]
+    "Capacitor": [1,"Individual leaded capacitors."]
+    "Charger Adaptor": [3,"Enclosed power accessories grouped with unsupported waste."]
+    "Digital Oscilloscope": [2,"Complete benchtop instruments."]
+    "Diode": [1,"Standalone and breadboard-mounted leaded diodes."]
+    "Flashdrive": [2,"Enclosed USB storage peripherals."]
+    "Headphone": [2,"Complete audio peripherals; some frames mainly show charging cases."]
+    "IC": [1,"Individual packaged integrated circuits."]
+    "Keyboard": [2,"Desktop keyboards and complete peripherals."]
+    "Laptop": [2,"Complete laptops, occasionally in a multi-device scene."]
+    "LED": [1,"Individual leaded LEDs."]
+    "Light Bulb": [3,"Replaceable lighting products outside the complete-device scope."]
+    "Mobile": [2,"Enclosed mobile phones."]
+    "Mouse": [2,"Complete mouse peripherals."]
+    "PCB": [0,"Exposed populated boards and modules."]
+    "Photovoltaic Panel": ["review_required","Photovoltaic modules need a project boundary decision even when visually identifiable."]
+    "Remote": [2,"Complete handheld controls."]
+    "Resistor": [1,"Leaded resistors; small or breadboard-mounted examples merit label quality review."]
+    "Smoke Detector": ["review_required","Samples include installed units and a mounting base without the detector body."]
+    "Transistor": [1,"Packaged transistors with visible leads, sometimes small in frame."]
+    "Variable Resistor": [1,"Packaged potentiometers and variable resistors."]
+  laptop_components_v4:
+    "1. Battery": [3,"Removed laptop battery packs."]
+    "2. DVDRom": ["review_required","Enclosed optical drive modules sit between standalone devices and internal parts."]
+    "3. Hinge": [3,"Mechanical hinges."]
+    "4. Keyboard": ["review_required","Internal keyboards with ribbon connections differ from standalone keyboard peripherals."]
+    "5. Motherboard": [0,"Exposed populated laptop mainboards."]
+    "6. DCCable": [3,"Internal DC cable harnesses."]
+    "7. PowerSwitch": ["review_required","Tiny views leave switch versus switch-board assembly unresolved."]
+    "8. RAM": [0,"Populated memory board modules."]
+    "9. ScrewKit": [3,"Mechanical fasteners from dismantled equipment."]
+    "10. USBPort": ["review_required","Small views leave bare connector versus connector subassembly unresolved."]
+    "11. WifiCard": [0,"Small populated wireless board modules; some edge-on views are difficult."]
+    "12. Speaker": [3,"Internal speaker harnesses and assemblies outside the device scope."]
+    "13. CMOSBattery": [3,"Small coin-cell battery assemblies."]
+    "14. HardDiskDrive": ["review_required","Enclosed internal drives and board-facing views cross the intended boundary."]
+    "15. WebCam": ["review_required","Small internal camera modules have visually unclear board exposure."]
+    "16. LCDScreen": ["review_required","Removed display assemblies can be confused with device or internal board categories."]
+    "17. Bezel": [3,"Mechanical display frames."]
+    "18. HeatSink": [3,"Passive cooling hardware and heat pipes."]
+    "19. SSD": ["review_required","Storage assemblies need per-sample review of enclosure and exposed circuitry."]
+    "20. CPUFan": [3,"Internal cooling assemblies."]
+    "21. TouchPad": ["review_required","Samples include bare board-facing and finished surface views."]
+    "22. Processor": [1,"Loose packaged processors treated as individual ICs."]
+    "23. RAMCover": [3,"Mechanical memory access covers."]
+    "24. BasePanel": ["review_required","Substantial chassis assemblies may retain hardware or component attachments."]
+    "25. TopPanel": ["review_required","Exterior lid views can resemble a complete closed laptop."]
+    "26. LVDSCable": [3,"Internal display cable harnesses."]
+detection_classes:
+  0: "Resistor"
+  1: "Capacitor"
+  2: "Electrolytic Capacitor"
+  3: "IC"
+  4: "Inductor"
+  5: "Diode"
+  6: "LED"
+  7: "Transistor"
+  8: "Oscillator"
+  9: "Connector"
+  10: "Switch/Button"
+  11: "Other"
+  12: "Marker"
+rare_detection_ids: [6, 8, 10]
+primary_target_metals: [Cu, Au, Ag]
+material_retrieval:
+  0:
+    component_family: passive resistor
+    search_aliases: ["chip resistor","axial resistor"]
+    ocr_applicability: limited
+    material_estimation_eligibility: conditional_on_evidence
+    candidate_material_search_terms: ["resistor copper termination","silver thick-film resistor termination"]
+    required_evidence: "Part and package identification plus matching manufacturer material declaration, BOM evidence, or measured composition."
+    unknown_component_handling: "Keep composition unknown if the part or evidence cannot be verified."
+  1:
+    component_family: passive capacitor
+    search_aliases: ["MLCC","ceramic capacitor"]
+    ocr_applicability: limited
+    material_estimation_eligibility: conditional_on_evidence
+    candidate_material_search_terms: ["MLCC copper electrode","silver palladium electrode"]
+    required_evidence: "Part and package identification plus matching manufacturer material declaration, BOM evidence, or measured composition."
+    unknown_component_handling: "Keep composition unknown if the part or evidence cannot be verified."
+  2:
+    component_family: electrolytic capacitor
+    search_aliases: ["aluminum electrolytic","polarized capacitor"]
+    ocr_applicability: useful
+    material_estimation_eligibility: conditional_on_evidence
+    candidate_material_search_terms: ["electrolytic capacitor copper lead","electrolytic capacitor terminal metallurgy"]
+    required_evidence: "Part and package identification plus matching manufacturer material declaration, BOM evidence, or measured composition."
+    unknown_component_handling: "Keep composition unknown if the part or evidence cannot be verified."
+  3:
+    component_family: integrated circuit
+    search_aliases: ["IC chip","microchip","packaged semiconductor"]
+    ocr_applicability: useful
+    material_estimation_eligibility: conditional_on_evidence
+    candidate_material_search_terms: ["IC gold bond wire","copper leadframe","silver die attach"]
+    required_evidence: "Part and package identification plus matching manufacturer material declaration, BOM evidence, or measured composition."
+    unknown_component_handling: "Keep composition unknown if the part or evidence cannot be verified."
+  4:
+    component_family: magnetic passive
+    search_aliases: ["coil","choke"]
+    ocr_applicability: useful
+    material_estimation_eligibility: conditional_on_evidence
+    candidate_material_search_terms: ["inductor copper winding","inductor silver termination"]
+    required_evidence: "Part and package identification plus matching manufacturer material declaration, BOM evidence, or measured composition."
+    unknown_component_handling: "Keep composition unknown if the part or evidence cannot be verified."
+  5:
+    component_family: discrete semiconductor
+    search_aliases: ["rectifier diode","signal diode"]
+    ocr_applicability: useful
+    material_estimation_eligibility: conditional_on_evidence
+    candidate_material_search_terms: ["diode copper leadframe","diode silver die attach"]
+    required_evidence: "Part and package identification plus matching manufacturer material declaration, BOM evidence, or measured composition."
+    unknown_component_handling: "Keep composition unknown if the part or evidence cannot be verified."
+  6:
+    component_family: optoelectronic device
+    search_aliases: ["light emitting diode","SMD LED"]
+    ocr_applicability: limited
+    material_estimation_eligibility: conditional_on_evidence
+    candidate_material_search_terms: ["LED gold bond wire","LED copper leadframe"]
+    required_evidence: "Part and package identification plus matching manufacturer material declaration, BOM evidence, or measured composition."
+    unknown_component_handling: "Keep composition unknown if the part or evidence cannot be verified."
+  7:
+    component_family: discrete semiconductor
+    search_aliases: ["MOSFET","BJT"]
+    ocr_applicability: useful
+    material_estimation_eligibility: conditional_on_evidence
+    candidate_material_search_terms: ["transistor copper leadframe","transistor gold bond wire","silver die attach"]
+    required_evidence: "Part and package identification plus matching manufacturer material declaration, BOM evidence, or measured composition."
+    unknown_component_handling: "Keep composition unknown if the part or evidence cannot be verified."
+  8:
+    component_family: timing device
+    search_aliases: ["clock oscillator","crystal oscillator"]
+    ocr_applicability: useful
+    material_estimation_eligibility: conditional_on_evidence
+    candidate_material_search_terms: ["oscillator copper leads","crystal silver electrode"]
+    required_evidence: "Part and package identification plus matching manufacturer material declaration, BOM evidence, or measured composition."
+    unknown_component_handling: "Keep composition unknown if the part or evidence cannot be verified."
+  9:
+    component_family: interconnect
+    search_aliases: ["socket","header","receptacle"]
+    ocr_applicability: limited
+    material_estimation_eligibility: conditional_on_evidence
+    candidate_material_search_terms: ["connector copper alloy contacts","gold plated contacts","silver plated contacts"]
+    required_evidence: "Part and package identification plus matching manufacturer material declaration, BOM evidence, or measured composition."
+    unknown_component_handling: "Keep composition unknown if the part or evidence cannot be verified."
+  10:
+    component_family: electromechanical control
+    search_aliases: ["push button","tactile switch"]
+    ocr_applicability: limited
+    material_estimation_eligibility: conditional_on_evidence
+    candidate_material_search_terms: ["switch silver contacts","switch copper alloy terminals"]
+    required_evidence: "Part and package identification plus matching manufacturer material declaration, BOM evidence, or measured composition."
+    unknown_component_handling: "Keep composition unknown if the part or evidence cannot be verified."
+  11:
+    component_family: unidentified
+    search_aliases: ["unidentified board component"]
+    ocr_applicability: identification_only
+    material_estimation_eligibility: requires_identification
+    candidate_material_search_terms: []
+    required_evidence: "Identify part and package from markings, context, or a verified reference before routing."
+    unknown_component_handling: "Keep unidentified and suppress material estimates until identified."
+  12:
+    component_family: visual marker
+    search_aliases: ["fiducial","registration mark"]
+    ocr_applicability: not_applicable
+    material_estimation_eligibility: excluded
+    candidate_material_search_terms: []
+    required_evidence: "None; excluded."
+    unknown_component_handling: "Skip material estimation."

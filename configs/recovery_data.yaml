@@ -1,0 +1,129 @@
+{
+  "knowledge_base": "knowledge_base",
+  "report_directory": "reports/phase_2_8",
+  "cache": "preprocessing_cache/scientific_discovery/evidence.sqlite3",
+  "cache_ttl_hours": 720,
+  "processes": {
+    "mechanical_pretreatment": {
+      "category": "mechanical",
+      "stage": "pretreatment",
+      "feedstocks": [
+        "pcb_unspecified"
+      ],
+      "metals": [],
+      "description": "Modeled shredding and mechanical pretreatment in the bioleaching LCI"
+    },
+    "mechanical_concentration": {
+      "category": "mechanical",
+      "stage": "concentration",
+      "feedstocks": [
+        "processed_pcb"
+      ],
+      "metals": [],
+      "description": "Modeled concentration from metal-rich intermediate in the bioleaching LCI"
+    },
+    "aral_base_leaching": {
+      "category": "hydrometallurgy",
+      "stage": "extraction",
+      "feedstocks": [
+        "processed_pcb"
+      ],
+      "metals": [
+        "Cu"
+      ],
+      "description": "Stage 1 dissolution of copper from prepared desktop motherboard material"
+    },
+    "aral_precious_leaching": {
+      "category": "hydrometallurgy",
+      "stage": "extraction",
+      "feedstocks": [
+        "processed_pcb"
+      ],
+      "metals": [
+        "Au",
+        "Ag"
+      ],
+      "description": "Stage 2 dissolution of gold and silver from Stage 1 solid residue"
+    },
+    "aral_leaching_sequence": {
+      "category": "hydrometallurgy",
+      "stage": "extraction",
+      "feedstocks": [
+        "processed_pcb"
+      ],
+      "metals": [
+        "Cu",
+        "Au",
+        "Ag"
+      ],
+      "description": "Two-stage leaching sequence ending in dissolution; final refining is outside the observed boundary"
+    },
+    "bioleaching_lca": {
+      "category": "biohydrometallurgy",
+      "stage": "complete_route",
+      "feedstocks": [
+        "pcb_unspecified"
+      ],
+      "metals": [
+        "Cu",
+        "Ag"
+      ],
+      "description": "Modeled cradle-to-gate PCB bioleaching and downstream recovery route"
+    },
+    "roasting_leaching_study": {
+      "category": "pyrometallurgy",
+      "stage": "extraction",
+      "feedstocks": [
+        "processed_pcb"
+      ],
+      "metals": [
+        "Cu",
+        "Au",
+        "Ag"
+      ],
+      "description": "Roasting-assisted extraction study; reported route remains an evidence lead"
+    },
+    "smelting_lca_lead": {
+      "category": "pyrometallurgy",
+      "stage": "complete_route",
+      "feedstocks": [
+        "pcb_unspecified"
+      ],
+      "metals": [
+        "Cu",
+        "Au"
+      ],
+      "description": "Complete pyrometallurgical route studied by Schwartz et al.; numerical full text not retrieved"
+    }
+  },
+  "scenario_inputs": [
+    {
+      "id": "processing_cost_placeholder",
+      "domain": "economic",
+      "metric": "processing_cost",
+      "value": null,
+      "unit": "USD/kg_feedstock"
+    },
+    {
+      "id": "sale_discount_placeholder",
+      "domain": "economic",
+      "metric": "recyclable_sales_price",
+      "value": null,
+      "unit": "fraction_of_refined_market_price"
+    },
+    {
+      "id": "route_yield_placeholder",
+      "domain": "recovery",
+      "metric": "final_recovery_yield",
+      "value": null,
+      "unit": "fraction"
+    },
+    {
+      "id": "electricity_placeholder",
+      "domain": "environmental",
+      "metric": "electricity",
+      "value": null,
+      "unit": "kWh/kg_feedstock"
+    }
+  ]
+}
