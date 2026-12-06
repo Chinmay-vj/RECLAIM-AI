@@ -1,0 +1,18 @@
+schema_version: 1
+ocr_python: C:/RECLAIM-AI-Workspace/.venv-ocr/Scripts/python.exe
+device: gpu:0
+cpu_fallback: false
+mode: rotation
+max_candidates: 6
+max_crops: 32
+max_dimension: 2048
+max_pixels: 2097152
+timeout_seconds: 120
+max_message_bytes: 33554432
+max_regions_per_candidate: 256
+max_crop_file_bytes: 16777216
+cache:
+  enabled: true
+  directory: C:/RECLAIM-AI-Workspace/preprocessing_cache/ocr
+  max_entries: 1024
+  max_bytes: 33554432

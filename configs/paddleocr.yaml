@@ -1,0 +1,28 @@
+schema_version: 1
+model_version: reclaim-paddleocr-v5-en-v1
+ocr_version: PP-OCRv5
+language: en
+device: cpu
+precision: fp32
+model_cache: C:/RECLAIM-AI-Workspace/pretrained/paddleocr
+dependencies:
+  python: '3.11.9'
+  paddleocr: '3.5.0'
+  paddlex: '3.5.2'
+  paddlepaddle-gpu: '3.2.2'
+  pillow: '13.0.0'
+  pyyaml: '6.0.2'
+detection:
+  model_name: PP-OCRv5_server_det
+  limit_side_len: 64
+  limit_type: min
+recognition:
+  model_name: en_PP-OCRv5_mobile_rec
+  batch_size: 1
+orientation:
+  use_doc_orientation_classify: false
+  use_doc_unwarping: false
+  use_textline_orientation: false
+runtime:
+  cpu_threads: 4
+  enable_mkldnn: false

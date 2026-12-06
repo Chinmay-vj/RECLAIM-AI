@@ -1,0 +1,22 @@
+dense_top_k: 30
+sparse_top_k: 30
+rrf_constant: 60
+fused_candidates: 20
+final_results: 5
+max_rounds: 3
+cache_entries: 500
+reranker:
+  model: BAAI/bge-reranker-v2-m3
+  revision: 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e
+  cache_dir: C:/RECLAIM-AI-Workspace/pretrained/rag
+  device: cuda:0
+  batch_size: 4
+  max_length: 512
+ollama:
+  url: http://127.0.0.1:11434
+  model: deepseek-r1:8b
+  timeout_seconds: 120
+  retries: 1
+  context_tokens: 8192
+  context_bytes: 5400
+  generation_tokens: 1024

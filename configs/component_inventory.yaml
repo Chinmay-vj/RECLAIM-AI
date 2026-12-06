@@ -1,0 +1,8 @@
+schema_version: 1
+default_eligible: false
+eligible_class_ids: [0, 1, 2, 3, 4, 5, 7, 8, 9, 11]
+overrides: {}
+ceramic_code_component_ids: []
+max_detection_json_bytes: 33554432
+detector_timeout_seconds: 120
+crop_padding: 4

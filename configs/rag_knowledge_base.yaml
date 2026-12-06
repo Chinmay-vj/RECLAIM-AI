@@ -1,0 +1,18 @@
+schema_version: 1
+state_dir: C:/RECLAIM-AI-Workspace/knowledge_base_phase_6_1
+legacy_root: knowledge_base
+discovery:
+  max_sources: 2
+  max_document_bytes: 16777216
+documents:
+  max_sources: 16
+  max_pages: 45
+  max_document_bytes: 16777216
+chunking:
+  target_tokens: 480
+  overlap_tokens: 72
+  max_tokens: 640
+  version: scientific-page-v1
+embedding_cache:
+  max_bytes: 268435456
+  max_entries: 20000

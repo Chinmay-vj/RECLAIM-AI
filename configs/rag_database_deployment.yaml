@@ -1,0 +1,24 @@
+schema_version: 1
+compose_file: docker-compose.rag.yml
+project: reclaim-rag
+postgres_image: postgres:17.9-bookworm
+qdrant_image: qdrant/qdrant:v1.17.1
+postgres_database: reclaim_ai
+postgres_user: reclaim_rag
+postgres_port: 5432
+qdrant_http_port: 6333
+qdrant_grpc_port: 6334
+storage:
+  postgres_volume: reclaim-rag_evidence_data
+  qdrant_volume: reclaim-rag_vector_data
+  location: Docker Desktop managed Linux disk image
+native:
+  postgres_version: '17.12'
+  qdrant_version: '1.17.1'
+  binary_directory: .rag-database-runtime
+  state_directory: C:/RECLAIM-AI-Workspace/rag-database-servers
+  state_environment: RECLAIM_RAG_NATIVE_STATE
+  postgres_data: postgres
+  qdrant_storage: qdrant-storage
+  qdrant_snapshots: qdrant-snapshots
+  credentials: Windows DPAPI scoped to the launching user

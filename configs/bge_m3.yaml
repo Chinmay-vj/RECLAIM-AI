@@ -1,0 +1,12 @@
+schema_version: 1
+model: BAAI/bge-m3
+revision: 80087bf0b7876bc948d3b5677706633f6c795fa2
+path: models/pretrained/rag/bge-m3
+device: cuda:0
+precision: fp16
+max_length: 640
+batch_size: 8
+dense_dimension: 1024
+dense_normalized: true
+sparse: true
+colbert: false

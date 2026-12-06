@@ -1,0 +1,4 @@
+schema_version: 1
+default_backend: sqlite
+sqlite_file: evidence_v1.sqlite3
+postgres_dsn_environment: RECLAIM_EVIDENCE_POSTGRES_DSN

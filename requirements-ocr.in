@@ -1,0 +1,7 @@
+# Install one Paddle runtime separately using its documented Windows wheel index.
+# GPU and CPU inference: paddlepaddle-gpu==3.2.2 from stable/cu129.
+# CPU-only fallback: paddlepaddle==3.3.0 from stable/cpu.
+paddleocr==3.5.0
+paddlex==3.5.2
+Pillow==13.0.0
+PyYAML==6.0.2

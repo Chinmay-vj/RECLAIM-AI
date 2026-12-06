@@ -1,0 +1,21 @@
+schema_version: 1
+minimum_width: 96
+minimum_height: 96
+adaptive_upscaling: true
+max_scale: 3.0
+max_dimension: 2048
+max_pixels: 2097152
+interpolation: cubic
+clahe: true
+clahe_clip_limit: 1.5
+clahe_grid_size: 8
+grayscale: false
+denoise: false
+sharpen_strength: 0.0
+rotations_ccw: [0, 90, 180, 270]
+max_candidates: 6
+selection:
+  policy: mean_confidence
+  minimum_plausible_confidence: 0.45
+  adaptive_early_exit: false
+  early_exit_confidence: 0.985

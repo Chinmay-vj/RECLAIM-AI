@@ -1,0 +1,8 @@
+schema_version: 1
+deployment: local
+collection: reclaim_scientific_evidence_v1
+directory: qdrant
+dense_name: dense
+sparse_name: sparse
+distance: cosine
+payload_indexes: [source_id, material, waste_category, component_category, evidence_category, verification_status, publication_year]

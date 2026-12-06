@@ -1,0 +1,152 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RECLAIM-AI crop transcription</title>
+<style>
+  :root{font:16px system-ui,sans-serif;color:#182329;background:#eff3f2}
+  body{margin:0 auto;max-width:1000px;padding:24px}
+  h1{font-size:1.55rem;margin-top:0}
+  main{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  section{background:#fff;border:1px solid #ccd6d3;border-radius:9px;padding:16px;min-width:0}
+  #viewport{display:grid;place-items:center;background:#23322f;min-height:230px;border-radius:6px;overflow:auto}
+  #crop{max-width:90%;max-height:360px;image-rendering:pixelated}
+  label{display:block;font-weight:600;margin-top:.75em}
+  input:not([type=file]),select,textarea{display:block;box-sizing:border-box;width:100%;font:inherit;padding:7px;border:1px solid #889b95;border-radius:5px}
+  textarea{resize:vertical}
+  button{font:inherit;color:#173c36;border:1px solid #64867b;border-radius:5px;background:#f5faf8;padding:7px 10px;cursor:pointer}
+  button.primary{background:#175e50;color:white;border-color:#175e50}
+  button:disabled{opacity:.45;cursor:default}
+  small{display:block;color:#42534e}
+  .buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  #message{color:#822c1f;min-height:1.4em}
+  @media(max-width:720px){main{grid-template-columns:1fr}}
+</style>
+<body>
+<h1>Component crop transcription</h1>
+<p>Read the visible marking on the target component. Ignore surrounding PCB labels and neighboring components. Type each marking region on its own line in reading order and preserve case, spaces and punctuation. Record partial or uncertain readings without guessing.</p>
+<p id="progress" aria-live="polite"></p>
+<main>
+<section>
+  <strong id="className"></strong>
+  <small id="identity"></small>
+  <div class="buttons">
+    <button type="button" id="rotate">Rotate preview</button>
+    <button type="button" id="zoom">Toggle zoom</button>
+  </div>
+  <div id="viewport"><img id="crop" alt="Original-resolution component crop"></div>
+  <p><small>The orientation field describes the original crop, regardless of preview rotation.</small></p>
+</section>
+<section>
+<form id="form">
+  <label for="legibility">Legibility</label>
+  <select id="legibility">
+    <option value="">Choose…</option>
+    <option value="readable">Readable text</option>
+    <option value="partial">Partially readable text</option>
+    <option value="no_visible_text">No visible text</option>
+    <option value="unreadable">Visible but unreadable text</option>
+    <option value="uncertain">Uncertain reference</option>
+  </select>
+  <label for="text">Visible text regions</label>
+  <textarea id="text" rows="4" spellcheck="false"></textarea>
+  <label for="orientation">Original crop orientation</label>
+  <select id="orientation"><option value="">Unknown or other angle</option><option value="0">Upright</option>
+    <option value="90">90° counterclockwise</option><option value="180">180°</option>
+    <option value="270">270° counterclockwise</option></select>
+  <label for="notes">Notes</label>
+  <textarea id="notes" rows="2" placeholder="For example small, low contrast, or unusual reading order"></textarea>
+  <label for="annotator">Annotator name or ID</label><input id="annotator">
+  <label for="review">Reviewer status</label>
+  <select id="review"><option value="draft">Draft</option><option value="verified">Verified after review</option></select>
+  <label for="reviewer">Reviewer name or ID</label><input id="reviewer">
+  <div class="buttons">
+    <button id="previous" type="button">Previous</button>
+    <button id="next" type="button" class="primary">Save and next</button>
+  </div>
+  <div id="message" role="status"></div>
+</form>
+</section>
+</main>
+<div class="buttons"><button id="export" type="button">Export annotations</button></div>
+<label for="import">Resume from exported annotations</label><input type="file" id="import" accept=".json,application/json">
+<p><small>Keep this packet and its exports local. Export drafts before closing the page.</small></p>
+<script id="packet" type="application/json">__ANNOTATION_PACKET__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const packet = JSON.parse($("packet").textContent);
+const rows = new Map();
+let index = 0, angle = 0, zoomed = false, annotator = "", reviewer = "";
+const sample = () => packet.samples[index];
+function render() {
+  const row = rows.get(sample().crop_id) || {};
+  $("crop").src = sample().crop_path;
+  $("crop").style.transform = "";
+  angle = 0; zoomed = false;
+  $("className").textContent = sample().class_name;
+  $("identity").textContent = sample().crop_id + " · Source " + sample().source_id;
+  $("legibility").value = row.legibility || "";
+  $("text").value = (row.text_regions || []).map(region => region.text).join("\n");
+  $("orientation").value = row.orientation_ccw ?? "";
+  $("notes").value = row.notes || "";
+  $("review").value = row.review_status || "draft";
+  $("annotator").value = row.annotator || annotator;
+  $("reviewer").value = row.reviewer || reviewer;
+  $("previous").disabled = index === 0;
+  $("next").textContent = index === packet.samples.length - 1 ? "Save crop" : "Save and next";
+  $("progress").textContent = "Crop " + (index + 1) + " of " + packet.samples.length +
+    " · " + rows.size + " saved · " + [...rows.values()].filter(row => row.review_status === "verified").length + " verified";
+}
+function save(requireEntry) {
+  $("message").textContent = "";
+  const legibility = $("legibility").value, status = $("review").value;
+  const text = $("text").value.split(/\r?\n/).filter(line => line.trim().length);
+  if (!legibility && !requireEntry && !text.length && !$("notes").value) return true;
+  if (!legibility || !$("annotator").value.trim()) {
+    $("message").textContent = "Choose legibility and provide an annotator ID."; return false;
+  }
+  if ((legibility === "readable" || legibility === "partial") && !text.length ||
+      (legibility === "no_visible_text" || legibility === "unreadable") && text.length) {
+    $("message").textContent = "Check the text regions against the legibility choice."; return false;
+  }
+  if (status === "verified" && !$("reviewer").value.trim()) {
+    $("message").textContent = "Enter a reviewer ID for a verified reference."; return false;
+  }
+  annotator = $("annotator").value.trim();
+  reviewer = $("reviewer").value.trim();
+  rows.set(sample().crop_id, {crop_id: sample().crop_id, source_id: sample().source_id,
+    class_name: sample().class_name, legibility, transcription: text.join(" "),
+    text_regions: text.map((entry, order) => ({order, text: entry})),
+    orientation_ccw: $("orientation").value === "" ? null : Number($("orientation").value),
+    notes: $("notes").value, annotator, reviewer: reviewer || null, review_status: status});
+  return true;
+}
+$("form").onsubmit = event => event.preventDefault();
+$("previous").onclick = () => { if (save(false)) { index--; render(); } };
+$("next").onclick = () => { if (save(true)) { index = Math.min(index + 1, packet.samples.length - 1); render(); } };
+function transform() { $("crop").style.transform = "rotate(" + angle + "deg) scale(" + (zoomed ? 1.8 : 1) + ")"; }
+$("rotate").onclick = () => { angle = (angle + 90) % 360; transform(); };
+$("zoom").onclick = () => { zoomed = !zoomed; transform(); };
+$("export").onclick = () => {
+  if (!save(false)) return;
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([JSON.stringify({schema_version: 1, dataset_id: packet.dataset_id,
+    manifest_sha256: packet.manifest_sha256, annotations: [...rows.values()]}, null, 2)], {type:"application/json"}));
+  link.download = "ocr_annotations.json"; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000); render();
+};
+$("import").onchange = async event => {
+  try {
+    const saved = JSON.parse(await event.target.files[0].text());
+    const idSet = new Set(packet.samples.map(row => row.crop_id));
+    if (saved.schema_version !== 1 || saved.manifest_sha256 !== packet.manifest_sha256 ||
+        saved.dataset_id !== packet.dataset_id || !Array.isArray(saved.annotations) ||
+        saved.annotations.some(row => !idSet.has(row.crop_id))) throw Error();
+    saved.annotations.forEach(row => rows.set(row.crop_id, row));
+    render();
+  } catch { $("message").textContent = "This file does not match the annotation packet."; }
+};
+render();
+</script>
+</body>
+</html>
