@@ -119,3 +119,13 @@ reports/phase_3_batch_1/*
 !reports/phase_3_batch_1/report.md
 
 /preprocessing_cache/yolo11s/
+/models/pretrained/rag/
+
+# Phase 6.1.1 local database snapshots and generated receipts
+/.rag-database-backups/
+/reports/phase_6_1_1/
+/.rag-database-runtime/
+/.phase_6_2_cache/
+!/reports/phase_6_2/
+!/reports/phase_6_3/
+!/reports/phase_6_3_1/
