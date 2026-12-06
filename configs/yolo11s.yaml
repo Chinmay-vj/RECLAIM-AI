@@ -1,0 +1,67 @@
+schema_version: 1
+architecture: yolo11s.yaml
+task: detect
+class_count: 13
+selection_metric: validation_map50_95
+dataset_config: configs/yolo11s_dataset.yaml
+progress_interval_seconds: 5
+synthetic:
+  initialization: random
+  options:
+    imgsz: 128
+    batch: 2
+    workers: 0
+    epochs: 2
+    patience: 0
+    optimizer: AdamW
+    lr0: 0.001
+    lrf: 0.01
+    momentum: 0.9
+    warmup_bias_lr: 0.0
+    weight_decay: 0.0005
+    cos_lr: true
+    warmup_epochs: 0
+    amp: false
+    seed: 42
+    deterministic: true
+    nbs: 2
+    close_mosaic: 0
+production:
+  initialization: coco_pretrained
+  weights: yolo11s.pt
+  weights_source:
+    revision: 8b8ac7d1fae7468f85dbf89670dd66f41f485aab
+    sha256: 85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5
+    bytes: 19313732
+  candidate_imgsz: [640, 960, 1280]
+  selected: {imgsz: 640, batch: 16, workers: 2, device: cuda}
+  options:
+    epochs: 100
+    patience: 20
+    optimizer: AdamW
+    lr0: 0.001
+    lrf: 0.01
+    momentum: 0.9
+    warmup_bias_lr: 0.0
+    weight_decay: 0.0005
+    cos_lr: true
+    warmup_epochs: 3
+    amp: true
+    seed: 42
+    deterministic: true
+    nbs: 64
+    close_mosaic: 10
+augmentation:
+  fliplr: 0.5
+  flipud: 0.25
+  degrees: 10.0
+  translate: 0.05
+  scale: 0.20
+  hsv_h: 0.01
+  hsv_s: 0.15
+  hsv_v: 0.12
+  mosaic: 0.25
+  shear: 0.0
+  perspective: 0.0
+  mixup: 0.0
+  cutmix: 0.0

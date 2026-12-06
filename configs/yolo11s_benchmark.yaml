@@ -1,0 +1,37 @@
+﻿schema_version: 1
+execute_in_phase: "4.3"
+resolutions: [640, 960, 1280]
+batches: [2, 4, 8, 16]
+workers: [0, 2, 4, 8]
+execution:
+  warmup_batches: 2
+  measurement_optimizer_cycles: 2
+  trial_timeout_seconds: 150
+  worker_sweep_pairs: 1
+  confirmation_pairs: 2
+strategy:
+  batch_sweep: ascending_until_oom_or_headroom_floor
+  batch_sweep_workers: 2
+  worker_sweep: only_promising_safe_resolution_batch_pairs
+  max_worker_sweep_pairs: 3
+  min_gpu_headroom_fraction: 0.15
+  oom_recovery: restart_trial_in_fresh_process_and_retain_last_safe_batch
+fixture:
+  scope: synthetic_only
+  density_source: reports/phase_4_1/detection_authorization.json
+  dimensions_source: reports/dataset_audit/image_statistics.json
+  target_mean_boxes_per_image: {train: 30.45, val: 35.17, test: 34.94}
+  distribution: reproduce_cached_size_and_label_density_ranges_when_available
+metrics:
+  - actual_optimizer_updates
+  - amp_overflow_skips_if_available
+  - train_images_per_second
+  - validation_images_per_second
+  - data_loading_seconds
+  - first_batch_seconds
+  - peak_gpu_allocated_bytes
+  - peak_gpu_reserved_bytes
+  - gpu_headroom_fraction
+  - oom_events
+  - estimated_full_training_seconds
+limitations: Synthetic throughput estimates are hardware and fixture observations. Real throughput depends on authorized data and is unmeasured.

@@ -1,0 +1,43 @@
+﻿schema_version: 1
+model_version: reclaim-yolo11s-640-v1
+architecture: yolo11s
+checkpoint: models/checkpoints/yolo11s/phase-4-4-yolo11s/weights/best.pt
+checkpoint_sha256: 328eed72681fb0e6b94eda8483cf393650ccda6309cc073f04d2da8c2d9ecf55
+best_epoch: 86
+imgsz: 640
+confidence: 0.31
+class_thresholds: null
+nms_iou: 0.70
+max_det: 4096
+classes:
+  0: Resistor
+  1: Capacitor
+  2: Electrolytic Capacitor
+  3: IC
+  4: Inductor
+  5: Diode
+  6: LED
+  7: Transistor
+  8: Oscillator
+  9: Connector
+  10: Switch/Button
+  11: Other
+  12: Marker
+preprocessing:
+  color: RGB
+  normalization: divide_uint8_by_255
+  resize: centered_aspect_preserving_letterbox
+  padding_value: 114
+  input_layout: NCHW
+  exif: transpose
+coordinates: original_xyxy_pixels_clipped_and_normalized_by_image_dimensions
+postprocessing: class_aware_multilabel_ultralytics_nms
+snapshot: phase_2_6_v1_661e85b011
+freeze_version: phase_2_9_v1_45e6077194a1
+evaluation:
+  confidence_floor: 0.001
+  match_iou: 0.50
+  batch: 16
+  precision: CUDA_FP16
+  split: test
+selection_rationale: Prefer lower compute and current inventory behavior. The 960 px recall advantage is supported, while counting improvements were inconclusive.

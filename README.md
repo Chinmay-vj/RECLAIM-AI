@@ -278,6 +278,70 @@ up to 32 individual image cache misses to be inspected. See the
 [Phase 2.9 report](reports/phase_2_9/report.md) for separate model decisions,
 license conditions, and the external evaluation and scientific gaps.
 
+## EfficientNet-B0 synthetic GPU preflight
+
+This bounded smoke test uses generated images and the SSD cache. It profiles
+initialization, exercises CUDA mixed precision, and writes atomic best and
+last checkpoints. A fresh run name isolates the artifacts from prior runs.
+
+```powershell
+$python = 'C:\RECLAIM-AI-Workspace\.venv\Scripts\python.exe'
+$run = 'efficientnet-smoke-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
+& $python scripts/train_efficientnet_b0.py --synthetic --device cuda --run-name $run --epochs 1
+if ($LASTEXITCODE -eq 0) {
+    & $python scripts/train_efficientnet_b0.py --synthetic --device cuda --run-name $run --epochs 2 --resume
+}
+```
+
+The synthetic defaults live in `configs/efficientnet_b0.yaml`. Checkpoint,
+metric and benchmark files are written under
+`models/checkpoints/efficientnet_b0/<run-name>/`. Real cache preparation
+requires matching Phase 2.9 freeze and readiness decisions of `READY` and
+verified manifest checksums. The current `CONDITIONAL` decision keeps that
+path closed. See the [Phase 3 Batch 1 report](reports/phase_3_batch_1/report.md)
+for measured GPU results.
+
+## EfficientNet-B0 approved real-data training
+
+Real training remains blocked until dataset rights and provenance are resolved
+and both Phase 2.9 readiness decisions are changed to `READY`. Do not edit or
+bypass that gate to begin training. Once approval is recorded, prepare the
+snapshot-specific SSD cache, then launch or resume the same named run:
+
+```powershell
+Set-Location 'E:\RECLAIM-AI'
+$python = 'C:\RECLAIM-AI-Workspace\.venv\Scripts\python.exe'
+& $python scripts/train_efficientnet_b0.py --prepare-real
+
+$run = 'efficientnet-real-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
+& $python scripts/train_efficientnet_b0.py --train-real --run-name $run --device cuda --epochs 50
+
+# After interruption, use the original run name and total epoch target:
+& $python scripts/train_efficientnet_b0.py --train-real --run-name $run --device cuda --epochs 50 --resume
+```
+
+The production config uses ImageNet EfficientNet-B0 weights, 224-pixel inputs,
+four classes, AdamW with separate backbone/classifier learning rates, balanced
+training-derived class weights, cosine annealing, validation macro F1
+checkpoint selection, CUDA AMP, and early stopping after 10 stale epochs
+(maximum 50 epochs). Test examples are evaluated only after training against
+the selected best checkpoint. The staged RTX 3080 synthetic 224-pixel benchmark
+selected batch size 64 and two workers, with approximately 869 training
+images/s, 1,885 validation images/s, zero AMP skips, and 2.8 GiB allocated
+(3.2 GiB reserved; 5.1 GiB device use peak). The estimate for 11,166 training
+and 2,381 validation images over 50 epochs is about 17.5 minutes, including
+measured per-epoch worker startup; it excludes weight-download and SSD-cache
+preparation time. Full measurements are saved at
+`models/checkpoints/efficientnet_b0/performance_v1/benchmark.json`.
+
+## YOLO11s component detection
+
+Phase 4 locks `reclaim-yolo11s-640-v1` at 640 px and confidence 0.31 for
+internal noncommercial academic use. The detector supports PyTorch on CPU and
+CUDA, ONNX on CPU, batch inference, annotated images and padded crops for future
+OCR. See the [Phase 4 evaluation](reports/phase_4_6/report.md) and
+[detector usage](models/detection/reclaim-yolo11s-640-v1/README.md).
+
 ## Security and research limitations
 
 This foundation does not authenticate users, authorize access, encrypt stored

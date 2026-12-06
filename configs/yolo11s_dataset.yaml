@@ -1,0 +1,30 @@
+﻿schema_version: 1
+architecture: yolo11s
+task: detect
+snapshot_id: phase_2_6_v1_661e85b011
+source_id: pcb_component_hr
+dataset_root: datasets/raw/detection/pcb_component_hr
+derived_label_root: datasets/processed/detection/pcb_component_hr
+taxonomy: configs/taxonomies.yaml
+freeze_receipt: reports/phase_2_9/dataset_freeze.json
+readiness_receipt: reports/phase_2_9/training_readiness.json
+authorization_evidence: reports/phase_4_1/detection_authorization.json
+authorization_scope: internal_academic_detection
+manifests:
+  train: datasets/metadata/phase_2_6_v1_661e85b011/detection_train.csv
+  val: datasets/metadata/phase_2_6_v1_661e85b011/detection_val.csv
+  test: datasets/metadata/phase_2_6_v1_661e85b011/detection_test.csv
+expected:
+  train: {images: 2283, boxes: 69506}
+  val: {images: 496, boxes: 17445}
+  test: {images: 496, boxes: 17331}
+annotation:
+  format: yolo_normalized_xywh
+  version: phase_2_5_corrected_labels
+  allow_empty: false
+cache:
+  directory: preprocessing_cache/yolo11s
+  # Null budgets exactly the estimated footprint for the requested cache entry.
+  maximum_bytes: null
+  # Keep this percentage of SSD capacity free after publication.
+  reserve_percent: 5
