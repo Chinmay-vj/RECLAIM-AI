@@ -10,9 +10,48 @@ from unittest.mock import patch
 from reclaim_ai.dataset_audit.models import DatasetSpec
 from reclaim_ai.dataset_audit.readiness import check_annotations, check_image, check_relationships
 from reclaim_ai.dataset_audit.scientific_integrity import database_integrity
+from scripts.verify_training_readiness import decisions
 
 
 class TrainingReadinessTests(unittest.TestCase):
+    def test_efficientnet_readiness_uses_technical_evidence_and_training_rights(self):
+        cv = {
+            "split_version_consistent": True,
+            "identity_groups": {},
+            "relationships": {"issues": []},
+            "task_issues": {"classification": [], "detection": [], "external_ic": []},
+            "label_inventory": {
+                "missing_derived_labels": [],
+                "orphan_derived_labels": [],
+                "raw_scan_errors": [],
+            },
+            "counts": {
+                "classification": {"train": {"sources": {"etid_v2": 1}}},
+                "detection": {"train": {"sources": {}}},
+            },
+        }
+        science = {"issues": [], "sqlite_integrity": {"fixture": True}}
+        machine = {"cuda_available": True}
+        technical = {"efficientnet_b0_training": {"status": "READY", "blockers": []}}
+        sources = {"etid_v2": {"training_rights": "READY", "blocker": "not used"}}
+
+        ready = decisions(cv, science, machine, sources, technical)["efficientnet_b0_training"]
+        self.assertEqual(ready, {"status": "READY", "blockers": []})
+
+        failed_technical = decisions(
+            cv, science, machine, sources,
+            {"efficientnet_b0_training": {"status": "BLOCKED", "blockers": ["Benchmark mismatch."]}},
+        )["efficientnet_b0_training"]
+        self.assertEqual(failed_technical, {"status": "BLOCKED", "blockers": ["Benchmark mismatch."]})
+
+        sources["laptop_components_v4"] = {
+            "training_rights": "CONDITIONAL", "blocker": "Verify the V4 originals."
+        }
+        cv["counts"]["classification"]["train"]["sources"] = {"laptop_components_v4": 1}
+        conditional = decisions(cv, science, machine, sources, technical)["efficientnet_b0_training"]
+        self.assertEqual(conditional["status"], "CONDITIONAL")
+        self.assertEqual(conditional["blockers"], ["laptop_components_v4: Verify the V4 originals."])
+
     def test_image_cache_reuse_and_stale_budget(self):
         with TemporaryDirectory() as directory, sqlite3.connect(":memory:") as db:
             root = Path(directory)

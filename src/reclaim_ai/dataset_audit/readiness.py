@@ -136,7 +136,9 @@ def verify_cv(project, split_dir, report_dir, logger, refresh_limit):
     signature = stable_id(str(split_cfg["schema_version"]), str(split_cfg["seed"]),
                           *(str(split_cfg["ratios"][name]) for name in SPLITS))[:10]
     expected_version = f"phase_2_6_v{split_cfg['schema_version']}_{signature}"
-    version_consistent = previous["version"] == split_dir.name == expected_version and not previous.get("scope")
+    scope = previous.get("scope")
+    supported_scope = scope in (None, [], {}) or scope == {"classification_source": "etid_v2"}
+    version_consistent = previous["version"] == split_dir.name == expected_version and supported_scope
     if not version_consistent:
         logger.warning("Split version disagrees with the full configured split")
     cache_path = ((project.workspace_root / "preprocessing_cache" if project.workspace_root
@@ -167,6 +169,8 @@ def verify_cv(project, split_dir, report_dir, logger, refresh_limit):
                         if (key in seen_keys or row["sample_id"] != stable_id(*key) or row["split"] != split
                                 or row["task"] != task or row["review_status"] != "provisional_accepted"
                                 or clean["sha256"] != row["image_sha256"] or key[0] == EXTERNAL
+                                or (task == "classification" and scope == {"classification_source": "etid_v2"}
+                                    and key[0] != "etid_v2")
                                 or (task == "detection") != (key[0] == DETECTION)
                                 or row["exact_group_id"] != clean["exact_group_id"]):
                             raise ValueError("Manifest identity, split, or acceptance disagrees with Phase 2.5")

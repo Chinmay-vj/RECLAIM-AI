@@ -114,4 +114,8 @@ reports/phase_2_9/*
 !reports/phase_2_9/report.md
 !reports/phase_2_9/training_readiness.json
 !reports/phase_2_9/dataset_freeze.json
+!reports/phase_3_batch_1/
+reports/phase_3_batch_1/*
+!reports/phase_3_batch_1/report.md
 
+/preprocessing_cache/yolo11s/

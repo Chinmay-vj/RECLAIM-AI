@@ -5,7 +5,7 @@ laptop_components_v4:
   release_terms: CC BY 4.0
   attribution: Cite Hasan et al. and the versioned dataset DOI, include the license and identify modifications.
   evidence_file: datasets/raw/classification/laptop_components_v4/laptop_components_v4/Readme.pdf
-  blocker: The local raw count agrees but the augmented snapshot differs from the release descriptions. Match the selected local originals to the official V4 files or obtain written confirmation.
+  blocker: All 2,100 selected paths are under Raw Data, and local raw counts match the official 140 images per class; the augmented-count discrepancy does not affect these paths. File-level identity against the official V4 package is unverified; obtain its file inventory or written author confirmation.
   training_rights: CONDITIONAL
   publication: CONDITIONAL
   redistribution: CONDITIONAL
@@ -14,10 +14,10 @@ etid_v1:
   version: "1"
   source_url: https://data.mendeley.com/datasets/bndsgcspbx/1
   doi: 10.17632/bndsgcspbx.1
-  release_terms: CC BY 4.0 as listed by Mendeley; upstream terms apply to contributed third-party images.
+  release_terms: "Mendeley/DataCite records CC BY 4.0. The ETID-v2 README identifies 42 source datasets used in V1: 40 CC BY 4.0, one CC0 1.0, and one CDLA-Permissive-1.0; the README says external images remain subject to those original terms."
   attribution: Cite Sayed et al. and the version DOI, and preserve upstream credits and applicable notices.
-  blocker: Establish per-image upstream source and license mapping for the retained V1 images or restrict use to a verified authorised subset.
-  training_rights: CONDITIONAL
+  blocker: The published source register maps datasets to ETID versions, not individual files. All declared V1 source licenses permit academic training; retain the missing per-image lineage for source-specific attribution and any redistribution.
+  training_rights: READY
   publication: CONDITIONAL
   redistribution: BLOCKED
   commercial: BLOCKED
@@ -25,11 +25,11 @@ etid_v2:
   version: "2"
   source_url: https://data.mendeley.com/datasets/bndsgcspbx/2
   doi: 10.17632/bndsgcspbx.2
-  release_terms: CC BY 4.0 as listed by Mendeley; the local README explicitly preserves original source licenses.
+  release_terms: "Mendeley/DataCite records CC BY 4.0. The release README identifies 38 source datasets used in V2: 37 CC BY 4.0 and one CC0 1.0; 305 author-collected kiosk images are original to the work."
   evidence_file: datasets/raw/classification/etid_v2/ETID_v2/README.txt
   attribution: Cite Sayed et al. and the version DOI, plus each relevant upstream contributor, license and notice.
-  blocker: Link each selected image to the kiosk or documented original source and verify its use terms; the local README lists sources without a per-image map.
-  training_rights: CONDITIONAL
+  blocker: The release README maps source datasets to V2 but does not map individual retained files to a source. The declared source licenses permit academic training; preserve per-image lineage for source-specific attribution and any redistribution.
+  training_rights: READY
   publication: CONDITIONAL
   redistribution: BLOCKED
   commercial: BLOCKED

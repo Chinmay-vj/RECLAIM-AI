@@ -115,6 +115,7 @@ class CheckpointManager:
         metric_name: str,
         metric_value: float,
         scheduler: object | None = None,
+        scaler: object | None = None,
     ) -> CheckpointMetadata:
         if epoch < 1:
             raise ValueError("epoch must be at least 1.")
@@ -148,6 +149,8 @@ class CheckpointManager:
             if not hasattr(scheduler, "state_dict"):
                 raise TypeError("scheduler must provide state_dict().")
             payload["scheduler_state_dict"] = scheduler.state_dict()
+        if scaler is not None:
+            payload["scaler_state_dict"] = scaler.state_dict()
 
         last_path = self.directory / "last.pt"
         _atomic_torch_save(last_path, payload)
@@ -181,6 +184,7 @@ class CheckpointManager:
         *,
         checkpoint_path: Path | str | None = None,
         scheduler: object | None = None,
+        scaler: object | None = None,
         map_location: torch.device | str = "cpu",
         restore_random_state: bool = True,
     ) -> CheckpointMetadata:
@@ -203,6 +207,11 @@ class CheckpointManager:
             if scheduler_state is None:
                 raise ValueError("Checkpoint does not contain scheduler state.")
             scheduler.load_state_dict(scheduler_state)
+        if scaler is not None:
+            scaler_state = payload.get("scaler_state_dict")
+            if scaler_state is None:
+                raise ValueError("Checkpoint does not contain mixed precision scaler state.")
+            scaler.load_state_dict(scaler_state)
         if restore_random_state:
             restore_rng_state(payload["rng_state"])
         is_best = self.best_metadata is not None and selected.resolve() == Path(
