@@ -1,0 +1,222 @@
+{
+  "$defs": {
+    "Variable": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "group": {
+          "minLength": 1,
+          "title": "Group",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "Cu",
+                "Au",
+                "Ag"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "quantity": {
+          "enum": [
+            "mass",
+            "fraction",
+            "count",
+            "shared_scale"
+          ],
+          "title": "Quantity",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "point": {
+          "title": "Point",
+          "type": "number"
+        },
+        "lower": {
+          "title": "Lower",
+          "type": "number"
+        },
+        "upper": {
+          "title": "Upper",
+          "type": "number"
+        },
+        "distribution": {
+          "enum": [
+            "fixed",
+            "uniform",
+            "triangular",
+            "truncated_normal",
+            "beta",
+            "empirical"
+          ],
+          "title": "Distribution",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Parameters",
+          "type": "object"
+        },
+        "observations": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 10000,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observations"
+        },
+        "joint": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9_.-]{1,64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Joint"
+        },
+        "provenance": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Provenance",
+          "type": "string"
+        },
+        "interpretation": {
+          "enum": [
+            "conditional_constant",
+            "hypothetical_variability",
+            "illustrative_observations",
+            "shared_calibration"
+          ],
+          "title": "Interpretation",
+          "type": "string"
+        },
+        "assumption": {
+          "const": "illustrative",
+          "title": "Assumption",
+          "type": "string"
+        },
+        "scientific_eligible": {
+          "const": false,
+          "default": false,
+          "title": "Scientific Eligible",
+          "type": "boolean"
+        },
+        "source_reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Reference"
+        },
+        "sample_size": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sample Size"
+        },
+        "warning": {
+          "const": "SYNTHETIC_NOT_SOURCE_UNCERTAINTY",
+          "default": "SYNTHETIC_NOT_SOURCE_UNCERTAINTY",
+          "title": "Warning",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "group",
+        "quantity",
+        "unit",
+        "point",
+        "lower",
+        "upper",
+        "distribution",
+        "provenance",
+        "interpretation",
+        "assumption"
+      ],
+      "title": "Variable",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "label": {
+      "const": "ILLUSTRATIVE_ONLY",
+      "title": "Label",
+      "type": "string"
+    },
+    "dependency": {
+      "enum": [
+        "conditional_independence",
+        "aligned_empirical_blocks"
+      ],
+      "title": "Dependency",
+      "type": "string"
+    },
+    "justification": {
+      "maxLength": 500,
+      "minLength": 5,
+      "title": "Justification",
+      "type": "string"
+    },
+    "variables": {
+      "items": {
+        "$ref": "#/$defs/Variable"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "title": "Variables",
+      "type": "array"
+    }
+  },
+  "required": [
+    "label",
+    "dependency",
+    "justification",
+    "variables"
+  ],
+  "title": "Model",
+  "type": "object"
+}

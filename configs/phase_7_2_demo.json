@@ -1,0 +1,75 @@
+{
+  "dependency": "conditional_independence",
+  "justification": "Independent synthetic inputs only. A single mass draw is shared by all three metals.",
+  "label": "ILLUSTRATIVE_ONLY",
+  "variables": [
+    {
+      "assumption": "illustrative",
+      "distribution": "triangular",
+      "group": "input",
+      "id": "mass",
+      "interpretation": "hypothetical_variability",
+      "lower": 990,
+      "material": null,
+      "parameters": {
+        "mode": 1000
+      },
+      "point": 1000,
+      "provenance": "User-specified Phase 7.2 teaching range. No study uncertainty claimed.",
+      "quantity": "mass",
+      "unit": "g",
+      "upper": 1010
+    },
+    {
+      "assumption": "illustrative",
+      "distribution": "triangular",
+      "group": "input",
+      "id": "Cu",
+      "interpretation": "hypothetical_variability",
+      "lower": 0.1539,
+      "material": "Cu",
+      "parameters": {
+        "mode": 0.171
+      },
+      "point": 0.171,
+      "provenance": "User-specified Phase 7.2 teaching range. No study uncertainty claimed.",
+      "quantity": "fraction",
+      "unit": "kg/kg",
+      "upper": 0.1881
+    },
+    {
+      "assumption": "illustrative",
+      "distribution": "triangular",
+      "group": "input",
+      "id": "Au",
+      "interpretation": "hypothetical_variability",
+      "lower": 0.0008703,
+      "material": "Au",
+      "parameters": {
+        "mode": 0.000967
+      },
+      "point": 0.000967,
+      "provenance": "User-specified Phase 7.2 teaching range. No study uncertainty claimed.",
+      "quantity": "fraction",
+      "unit": "kg/kg",
+      "upper": 0.0010637
+    },
+    {
+      "assumption": "illustrative",
+      "distribution": "triangular",
+      "group": "input",
+      "id": "Ag",
+      "interpretation": "hypothetical_variability",
+      "lower": 0.0001458,
+      "material": "Ag",
+      "parameters": {
+        "mode": 0.000162
+      },
+      "point": 0.000162,
+      "provenance": "User-specified Phase 7.2 teaching range. No study uncertainty claimed.",
+      "quantity": "fraction",
+      "unit": "kg/kg",
+      "upper": 0.0001782
+    }
+  ]
+}
