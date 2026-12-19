@@ -6,7 +6,9 @@ import re
 CONCENTRATION = {"wt%": "10000", "mass fraction": "1000000", "mg/kg": "1", "g/kg": "1000",
                  "ppm by mass": "1", "mg/g": "1000", "kg/tonne": "1000", "g/tonne": "1"}
 REPORTED_ALIASES = {"wt.%": "wt%", "kg/t": "kg/tonne", "g/t": "g/tonne",
-                    "kg/metric tonne": "kg/tonne", "g/metric tonne": "g/tonne"}
+                    "kg/metric tonne": "kg/tonne", "g/metric tonne": "g/tonne",
+                    "mass%": "wt%", "mass-ppm": "ppm by mass", "µg/g": "mg/kg", "μg/g": "mg/kg",
+                    "micrograms per gram": "mg/kg", "%w": "wt%", "mg.kg-1": "mg/kg"}
 UNCERTAINTY_TYPES = {"standard_deviation", "standard_error", "confidence_interval", "observed_range",
                      "detection_limit", "unspecified", "unspecified_plus_minus"}
 
@@ -62,9 +64,11 @@ def transform(unit, dimension, denominator):
             return Decimal(".01"), "USD/lb", None
         if "/" in unit and len(unit.split("/", 1)[0]) == 3 and unit.split("/", 1)[0].isupper():
             return Decimal(1), unit, None
-    if dimension == "environmental_quantity" and unit in {"g", "kg", "L", "kg CO2e"}:
-        factor, normalized = (".001", "kg") if unit == "g" else ("1", unit)
-        return Decimal(factor), normalized, None
+    if dimension == "environmental_quantity":
+        root, separator, basis = unit.partition("/")
+        if root in {"g", "kg", "L", "kg CO2e"} and (not separator or basis == denominator):
+            factor, normalized = (".001", "kg") if root == "g" else ("1", root)
+            return Decimal(factor), f"{normalized}/{basis}" if separator else normalized, None
     raise ValueError(f"Unit {unit!r} is incompatible with {dimension!r}")
 
 
@@ -72,6 +76,8 @@ def normalize(value, unit, dimension, denominator, *, mass_basis=False):
     normalized = REPORTED_ALIASES.get(unit, unit)
     if normalized == "ppm" and mass_basis:
         normalized = "ppm by mass"
+    if normalized == "%" and dimension == "concentration" and mass_basis:
+        normalized = "wt%"
     factor, output_unit, upper = transform(normalized, dimension, denominator)
     raw = number(value)
     result = raw * factor if raw is not None else None

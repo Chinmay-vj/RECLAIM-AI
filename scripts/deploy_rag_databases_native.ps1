@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('up','status','restart','stop','migrate','verify','restart-verify','backup','rag','rag-smoke','rag-evaluate','rag-applicability')]
+    [ValidateSet('up','status','restart','stop','migrate','verify','restart-verify','backup','rag','rag-smoke','rag-evaluate','rag-applicability','rag-applicability-release','rag-scientific-release','rag-expand','rag-audit641','rag-expand-provision','rag-provision641','rag-build641','rag-review','rag-release66')]
     [string]$Action = 'up',
     [string]$SnapshotDir,
     [string]$BackupDir,
@@ -162,7 +162,33 @@ elseif ($Action -eq 'status') {
     }
     Invoke-Pg 'pg_restore' @('-l', (Join-Path $destination.FullName 'reclaim_ai.dump')) | Out-Null
     Get-ChildItem -LiteralPath $destination.FullName -File | Get-FileHash
-} elseif ($Action -in @('rag', 'rag-smoke', 'rag-evaluate', 'rag-applicability')) {
+} elseif ($Action -eq 'rag-provision641') {
+    if ($pgPort -ne 5432 -or $qPort -ne 6333) { throw 'Unexpected native endpoint' }
+    if (!(Test-Path -LiteralPath (Join-Path $active 'postgres-admin.dpapi'))) {
+        throw 'Existing native PostgreSQL administrator credential is missing'
+    }
+    $preflight = Get-Content -Raw -LiteralPath (Join-Path $repo 'reports/phase_6_4_1b/preflight.json') | ConvertFrom-Json
+    if (!$preflight.passed -or $preflight.sha256 -ne (Get-FileHash -LiteralPath (Join-Path $repo 'reports/phase_6_4_1/corrected_evidence.jsonl')).Hash) {
+        throw 'Missing or stale corrected preflight'
+    }
+    $previous = $env:PGPASSWORD
+    try {
+        $env:PGPASSWORD = Get-LocalPassword 'postgres-admin'
+        Write-Host 'Validating isolated PostgreSQL namespace 1/1'
+        Invoke-Pg 'psql' @('-X','-h','127.0.0.1','-p',$pgPort,'-U','postgres','-d','reclaim_ai','-v','ON_ERROR_STOP=1','-f',(Join-Path $PSScriptRoot 'provision641.sql'))
+    } finally { $env:PGPASSWORD = $previous }
+} elseif ($Action -eq 'rag-expand-provision') {
+    if (!(Test-Path -LiteralPath (Join-Path $active 'postgres-admin.dpapi'))) {
+        throw 'Existing native PostgreSQL administrator credential is missing'
+    }
+    $previous = $env:PGPASSWORD
+    try {
+        $env:PGPASSWORD = Get-LocalPassword 'postgres-admin'
+        Invoke-Pg 'psql' @('-h','127.0.0.1','-p',$pgPort,'-U','postgres','-d','reclaim_ai','-v','ON_ERROR_STOP=1','-c','CREATE SCHEMA IF NOT EXISTS reclaim_scientific_evidence_v2 AUTHORIZATION reclaim_rag')
+    } finally {
+        $env:PGPASSWORD = $previous
+    }
+} elseif ($Action -in @('rag', 'rag-smoke', 'rag-evaluate', 'rag-applicability', 'rag-applicability-release', 'rag-scientific-release', 'rag-expand', 'rag-audit641', 'rag-build641', 'rag-review', 'rag-release66')) {
     if (!(Test-Path -LiteralPath (Join-Path $active 'postgres-app.dpapi'))) {
         throw 'Existing native PostgreSQL application credential is missing'
     }
@@ -175,6 +201,13 @@ elseif ($Action -eq 'status') {
             'rag-smoke' { 'smoke_agentic_rag.py' }
             'rag-evaluate' { 'evaluate_scientific_rag.py' }
             'rag-applicability' { 'validate_applicability.py' }
+            'rag-applicability-release' { 'validate_applicability_release.py' }
+            'rag-scientific-release' { 'validate_scientific_release.py' }
+            'rag-expand' { 'expand_scientific_knowledge_base.py' }
+            'rag-release66' { 'verify_review_release.py' }
+            'rag-review' { 'review_phase_6_5.py' }
+            'rag-build641' { 'build_phase_6_4_1b.py' }
+            'rag-audit641' { 'audit_phase_6_4_1.py' }
         }
         & $rag (Join-Path $PSScriptRoot $entry) @RagArguments
         if ($LASTEXITCODE) { throw "RAG CLI exited with code $LASTEXITCODE" }

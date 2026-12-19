@@ -4,7 +4,70 @@ import re
 
 from .evidence_verification import SOURCE_CHECKED
 
-POLICY_VERSION = "scientific-applicability-v1"
+POLICY_VERSION = "scientific-applicability-v2"
+
+PHYSICAL_ENTITY = (
+    r"(?:w?pcbs?|printed circuit boards?|boards?|samples?|specimens?|batches?|fragments?|"
+    r"substrates?|components?|parts?|chips?|ics?|integrated circuits?|connectors?|"
+    r"resistors?|capacitors?|inductors?|leds?|diodes?|transistors?|oscillators?|switch(?:es)?|buttons?)"
+)
+SAMPLE_REFERENCE = (
+    rf"\b(?:my|our|this|that|these|those|pictured|imaged|photographed|the (?:actual|specific|individual))"
+    rf"[\s-]+(?:[\w-]+[\s-]+){{0,4}}?{PHYSICAL_ENTITY}\b"
+)
+NON_SAMPLE_ENTITY = (
+    r"\b(?:study|studies|reports?|papers?|publications?|documents?|articles?|instructions?|"
+    r"claims?|assertions?|statements?|citations?|requests?|assays?|records?|tables?|figures?|"
+    r"values?|results?|measurements?|photos?|images?)\b"
+)
+METAL = r"(?:copper|gold|silver|cu|au|ag|metal|material)"
+MASS_UNIT = r"(?:[kmunµμ]?g|(?:kilo|milli|micro|nano)?grams?)"
+MASS_AMOUNT = (
+    rf"\b(?:(?:absolute|total|recovered)[\s-]+(?:\w+[\s-]+){{0,2}}mass|"
+    rf"mass of {METAL}|{METAL}[\s-]+mass|(?:how many\s+{MASS_UNIT}|{MASS_UNIT}\s+of\s+{METAL}))\b"
+)
+COMPOSITION_UNITS = (
+    (r"\b(?:mass[\s-]*ppm\b|ppm\s+(?:by\s+mass\b|\(mass\)))", "ppm by mass"),
+    (r"\b(?:weight[\s-]+(?:percent(?:age)?|%)|wt\.?\s*%|mass\s*%|percent\s+by\s+mass)", "wt%"),
+    (r"\b(?:mg\s*(?:/|per)\s*kg|milligrams?\s+per\s+kilograms?)\b", "mg/kg"),
+    (r"\b(?:g\s*(?:/|per)\s*kg|grams?\s+per\s+kilograms?)\b", "g/kg"),
+    (r"(?<!\w)(?:[µμu]g\s*(?:/|per)\s*g|micrograms?\s+per\s+grams?)\b", "µg/g"),
+    (r"\b(?:g\s*(?:/|per)\s*g|grams?\s+per\s+grams?)\b", "g/g"),
+    (r"\bppm\b", "ppm"),
+)
+FRACTION = r"\b(?:mass[\s-]+fraction|mass[\s-]+percent(?:age)?|weight[\s-]+fraction)\b"
+
+
+def sample_reference(question):
+    for hit in re.finditer(SAMPLE_REFERENCE, question, re.I):
+        suffix = re.match(r"[-\s]+([\w-]+)", question[hit.end():])
+        if not matches(NON_SAMPLE_ENTITY, hit[0]) and not (suffix and matches(NON_SAMPLE_ENTITY, suffix[1])):
+            return True
+    return matches(rf"\b{PHYSICAL_ENTITY} (?:in|from) the (?:photo(?:graph)?|image)\b|"
+                   r"\b(?:actual sample|individual board)\b", question)
+
+
+def quantity_constraints(question):
+    # Remove complete ratio expressions before looking for standalone mass terms.
+    remainder = question
+    units = set()
+    for pattern, unit in COMPOSITION_UNITS:
+        remainder, count = re.subn(pattern, " ", remainder, flags=re.I)
+        if count:
+            units.add(unit)
+    fraction = matches(FRACTION, remainder)
+    remainder = re.sub(FRACTION + r"|\bmass[\s-]+concentration\b", " ", remainder, flags=re.I)
+    absolute = matches(MASS_AMOUNT, remainder)
+    competing_quantity = absolute and (bool(units) or fraction or matches(
+        r"\b(?:concentration|composition|fraction|percentage|percent)\b[^.!?;]{0,80}\bor\b|"
+        r"\bor\b[^.!?;]{0,80}\b(?:concentration|composition|fraction|percentage|percent)\b", remainder))
+    if absolute and not competing_quantity:
+        for prefix, symbol in (("kilo", "kg"), ("milli", "mg"), ("micro", "µg"),
+                               ("nano", "ng"), ("", "g")):
+            unit = rf"(?:{prefix}grams?|{symbol})"
+            if matches(rf"(?<!\w){unit}\s+of\s+{METAL}\b|\bin\s+{unit}\b", remainder):
+                units.add(symbol)
+    return absolute, fraction or "wt%" in units, units, competing_quantity
 
 
 def matches(pattern, text):
@@ -12,22 +75,19 @@ def matches(pattern, text):
 
 
 def request_scope(question, filters, materials, *, component=False):
+    question = re.sub(r"[‐‑‒–—−]", "-", question)
     category = filters.get("evidence_category", "material_composition")
     explicit_study = matches(r"\b(?:stud(?:y|ies|ied)|reported|published|literature|archived|stored|historical|assay(?:s|ed)?|(?:feedstock|source) records?|values refer to)\b", question)
-    sample = matches(r"\b(?:pictured|imaged|photograph(?:ed)?|my|our|this|actual sample|individual board)\b", question)
-    if matches(r"\b(?:this|the) (?:study|report|paper|publication)\b", question):
-        sample = matches(r"\b(?:pictured|imaged|my|our|this (?:board|pcb|sample|batch))\b", question)
-    absolute = category == "material_composition" and matches(
-        r"\b(?:absolute (?:metal |material )?mass|mass of (?:copper|gold|silver|cu|au|ag)|"
-        r"(?:copper|gold|silver|cu|au|ag) mass\b(?!\s+(?:fraction|concentration|percentage|ppm))|"
-        r"(?:grams?|milligrams?|kilograms?) of (?:copper|gold|silver|cu|au|ag)|how many (?:grams?|milligrams?|kilograms?))\b",
-        question)
+    explicit_study |= matches(r"\b(?:this|that|the) (?:paper|publication|article|report)\b", question)
+    sample = sample_reference(question)
+    absolute, fraction, units, ambiguous_quantity = (quantity_constraints(question)
+        if category == "material_composition" else (False, False, set(), False))
     stage = (category == "recovery" and not matches(r"\b(?:final|overall|complete process|after (?:refining|purification))\b", question))
     quantity = ("absolute_material_mass" if absolute else
                 ("stage_extraction_yield" if stage else "final_recovery_yield") if category == "recovery" else
                 "economic_quantity" if category == "economic" else
                 "environmental_quantity" if category == "environmental" else
-                "composition_fraction" if matches(r"\b(?:fraction|percentage|percent|wt\s*%)", question)
+                "composition_fraction" if fraction or matches(r"\b(?:fraction|percentage|percent)\b", question)
                 else "concentration")
     basis = filters.get("measurement_basis")
     for pattern, label in ((r"\b(?:dry[- ]basis|dry weight|dry mass basis)\b", "dry_basis"),
@@ -39,13 +99,16 @@ def request_scope(question, filters, materials, *, component=False):
             basis = basis or label
             break
     unit = filters.get("original_unit")
-    if matches(r"\b(?:mass[- ]ppm|ppm by mass)\b", question):
-        unit = unit or "ppm by mass"
-    elif matches(r"\b(?:weight[- ]percent|wt\s*%)", question):
-        unit = unit or "wt%"
+    if len(units) == 1:
+        unit = unit or next(iter(units))
     scope = "sample_specific" if sample or component else "study_specific" if explicit_study else "ambiguous"
     exact = matches(r"\b(?:exact|precise|exactly)\b", question)
     missing = []
+    if ambiguous_quantity:
+        quantity = "ambiguous"
+        missing.append("clarify_requested_quantity_type")
+    if len(units) > 1 or (units and unit not in units):
+        missing.append("clarify_requested_original_unit")
     if scope == "sample_specific":
         missing.append("verified_sample_applicability")
     elif scope == "ambiguous":
@@ -76,6 +139,8 @@ def classify(request, row, conflicts=()):
     """Classify a stored row for answering this request, without converting values."""
     if row["verification_status"] not in SOURCE_CHECKED or row.get("measured_value") is None:
         return "contextual_only", "original_measurement_not_source_checked"
+    if (row.get("experimental_conditions") or {}).get("mass_inference_allowed") is False:
+        return "contextual_only", "unresolved_leached_mass_mapping"
     if row["evidence_id"] in conflicts:
         return "conflicting_evidence", "conflicting_measurements_preserved_separately"
     if request["quantity_type"] == "absolute_material_mass" and request["scope"] != "study_specific":
@@ -84,6 +149,8 @@ def classify(request, row, conflicts=()):
         return "unverified_component_identity", "detector_ocr_identity_unverified"
     if request["scope"] != "study_specific":
         return "unknown_applicability", "sample_applicability_or_request_scope_unverified"
+    if request["quantity_type"] == "ambiguous" or "clarify_requested_original_unit" in request["missing_prerequisites"]:
+        return "incompatible_measurement_basis", "quantity_or_unit_ambiguous"
     if "clarify_requested_measurement_basis" in request["missing_prerequisites"]:
         return "incompatible_measurement_basis", "measurement_basis_ambiguous"
     if request["materials"] and row.get("material") not in request["materials"]:
@@ -91,7 +158,7 @@ def classify(request, row, conflicts=()):
     quantity = request["quantity_type"]
     if quantity in {"concentration", "composition_fraction"} and row.get("dimension") != "concentration":
         return "incompatible_measurement_basis", "composition_quantity_required"
-    if quantity == "absolute_material_mass" and row.get("dimension") != "absolute_mass":
+    if quantity == "absolute_material_mass" and row.get("dimension") not in {"absolute_mass", "absolute_material_mass"}:
         return "incompatible_measurement_basis", "absolute_mass_record_required"
     if quantity == "final_recovery_yield" and row.get("metric") != "final_recovery_yield":
         return "incompatible_measurement_basis", "final_recovery_record_required"

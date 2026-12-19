@@ -10,6 +10,17 @@ import sqlite3
 from .common import canonical, key
 from .evidence_schema import validate
 
+ARCHIVE = "reclaim_scientific_evidence_v2"
+CORRECTED = "reclaim_scientific_evidence_v2_641"
+CANDIDATES = (ARCHIVE, CORRECTED)
+
+
+def candidate_pair(schema, collection, *, corrected_write=False):
+    if schema not in CANDIDATES or collection != schema or (corrected_write and schema != CORRECTED):
+        raise ValueError("Invalid candidate schema and collection pair")
+    return schema
+
+
 SCHEMA_VERSION = 1
 DDL = (
     "CREATE TABLE IF NOT EXISTS schema_versions (version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL)",
@@ -39,7 +50,8 @@ FIELDS = {"evidence_id": "evidence_id", "material": "material", "source_id": "so
 
 
 class EvidenceStore:
-    def __init__(self, path=None, *, postgres=False, initialize=True, expected_postgres_identity=None):
+    def __init__(self, path=None, *, postgres=False, initialize=True, expected_postgres_identity=None,
+                 postgres_schema=None):
         self.backend = "postgresql" if postgres else "sqlite"
         self.path = Path(path) if path is not None else None
         if postgres:
@@ -55,6 +67,14 @@ class EvidenceStore:
             self.connection = sqlite3.connect(location, uri=not initialize, timeout=10, isolation_level=None)
             self.connection.execute("PRAGMA foreign_keys=ON")
         try:
+            if postgres_schema is not None:
+                if not postgres or postgres_schema not in CANDIDATES:
+                    raise ValueError("Unsupported evidence namespace")
+                from psycopg import sql
+                self.connection.execute(sql.SQL("SET search_path TO {}").format(sql.Identifier(postgres_schema)))
+                if self.execute("SELECT current_schema()").fetchone() != (postgres_schema,):
+                    raise ValueError("Candidate schema is absent or inaccessible")
+            self.postgres_schema = postgres_schema
             if postgres and expected_postgres_identity is not None:
                 identity = self.execute("SELECT current_database(),current_user,current_schema()").fetchone()
                 if identity != expected_postgres_identity:

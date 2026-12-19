@@ -1,0 +1,19 @@
+{
+  "accepted": true,
+  "conditional": true,
+  "contract": "phase7-input-v1",
+  "developer_contract": "phase_7_developer_contract.md",
+  "implementation_started": false,
+  "individual_estimation": false,
+  "materials": [
+    "Cu",
+    "Au",
+    "Ag"
+  ],
+  "mode": "REVIEW",
+  "monte_carlo": false,
+  "partial_support": true,
+  "release": "reclaim-scientific-rag-review-v1.0",
+  "schema_file": "reports/phase_6_5/phase_7_interface_schema.json",
+  "sha256": "72e98c71f7bcc1867960fe00c2256350b4297ad2f19d84b69e05aeba9c3ccc81"
+}

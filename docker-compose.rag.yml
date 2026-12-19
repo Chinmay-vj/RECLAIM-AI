@@ -1,0 +1,40 @@
+name: reclaim-rag
+services:
+  evidence-db:
+    image: postgres:17.9-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: reclaim_ai
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${RECLAIM_RAG_POSTGRES_ADMIN_PASSWORD:?Set bootstrap password}
+      RECLAIM_RAG_POSTGRES_PASSWORD: ${RECLAIM_RAG_POSTGRES_PASSWORD:?Set application password}
+    ports:
+      - "127.0.0.1:${RECLAIM_RAG_POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - evidence_data:/var/lib/postgresql/data
+      - ./scripts/init_rag_postgres.sql:/docker-entrypoint-initdb.d/10-reclaim.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d reclaim_ai -h 127.0.0.1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 2g
+    cpus: 2
+  vector-db:
+    image: qdrant/qdrant:v1.17.1
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${RECLAIM_RAG_QDRANT_PORT:-6333}:6333"
+      - "127.0.0.1:${RECLAIM_RAG_QDRANT_GRPC_PORT:-6334}:6334"
+    volumes:
+      - vector_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "bash", "-ec", "exec 3<>/dev/tcp/127.0.0.1/6333; printf 'GET /readyz HTTP/1.0\r\n\r\n' >&3; read -r status <&3; [[ $$status == *' 200 '* ]]"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 2g
+    cpus: 2
+volumes:
+  evidence_data:
+  vector_data:

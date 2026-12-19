@@ -1,0 +1,417 @@
+{
+  "$defs": {
+    "scientific_request": {
+      "additionalProperties": false,
+      "properties": {
+        "aggregation": {
+          "enum": [
+            "individual_component",
+            "pooled_components",
+            "component_category",
+            "complete_pcb",
+            "pooled_pcbs",
+            "complete_device",
+            "mixed_e_waste",
+            "study_population",
+            "unknown"
+          ]
+        },
+        "ambiguity_status": {
+          "enum": [
+            "clear",
+            "requires_clarification"
+          ]
+        },
+        "applicable_composition_status": {
+          "const": "unverified"
+        },
+        "component_identity": {
+          "enum": [
+            "unverified",
+            "unspecified"
+          ]
+        },
+        "functional_unit": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "interpretation_provenance": {
+          "enum": [
+            "deterministic",
+            "deterministic_and_validated_proposal",
+            "unresolved_proposal",
+            "structured_input"
+          ]
+        },
+        "materials": {
+          "items": {
+            "enum": [
+              "Cu",
+              "Au",
+              "Ag"
+            ]
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "measurement_basis": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "missing_prerequisites": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "original_query": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "original_unit": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original_unit_required": {
+          "type": "boolean"
+        },
+        "plausible_interpretations": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "precision": {
+          "enum": [
+            "exact",
+            "as_reported",
+            "measured",
+            "estimated"
+          ]
+        },
+        "process_boundary": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quantity_type": {
+          "enum": [
+            "composition_fraction",
+            "concentration",
+            "absolute_material_mass",
+            "stage_extraction_yield",
+            "final_recovery_yield",
+            "economic_quantity",
+            "environmental_quantity",
+            "qualitative_evidence",
+            "ambiguous"
+          ]
+        },
+        "recovery_stage": {
+          "enum": [
+            null,
+            "intermediate_extraction",
+            "final_recovery"
+          ]
+        },
+        "referenced_entities": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "physical",
+                  "study",
+                  "document",
+                  "instruction",
+                  "claim"
+                ]
+              },
+              "role": {
+                "enum": [
+                  "target",
+                  "background",
+                  "unresolved"
+                ]
+              },
+              "span": {
+                "items": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "text": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "role",
+              "text",
+              "span"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "request_id": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "requested_conclusion": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "required_input_measurements": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "sample_mass_status": {
+          "enum": [
+            "unknown",
+            "missing",
+            "reported_unverified"
+          ]
+        },
+        "schema_version": {
+          "const": "scientific-request-v1"
+        },
+        "scope": {
+          "enum": [
+            "sample_specific",
+            "study_specific",
+            "ambiguous"
+          ]
+        },
+        "target": {
+          "enum": [
+            "component",
+            "device",
+            "pcb",
+            "study",
+            "unknown",
+            "waste"
+          ]
+        },
+        "unsupported_assumptions": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_id",
+        "original_query",
+        "requested_conclusion",
+        "materials",
+        "quantity_type",
+        "original_unit",
+        "original_unit_required",
+        "measurement_basis",
+        "target",
+        "aggregation",
+        "scope",
+        "precision",
+        "component_identity",
+        "sample_mass_status",
+        "applicable_composition_status",
+        "recovery_stage",
+        "functional_unit",
+        "process_boundary",
+        "required_input_measurements",
+        "missing_prerequisites",
+        "ambiguity_status",
+        "plausible_interpretations",
+        "interpretation_provenance",
+        "unsupported_assumptions",
+        "referenced_entities"
+      ],
+      "type": "object"
+    },
+    "structured_input": {
+      "additionalProperties": false,
+      "dependentRequired": {
+        "measured_sample_mass": [
+          "sample_mass_unit"
+        ],
+        "sample_mass_unit": [
+          "measured_sample_mass"
+        ]
+      },
+      "properties": {
+        "aggregation": {
+          "enum": [
+            "individual_component",
+            "pooled_components",
+            "component_category",
+            "complete_pcb",
+            "pooled_pcbs",
+            "complete_device",
+            "mixed_e_waste",
+            "study_population",
+            "unknown"
+          ]
+        },
+        "applicable_evidence_ids": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 100,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "component_identity_status": {
+          "enum": [
+            "unspecified",
+            "unverified",
+            "user_reported"
+          ]
+        },
+        "functional_unit": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inventory_sample_id": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "material": {
+          "enum": [
+            "Cu",
+            "Au",
+            "Ag"
+          ]
+        },
+        "measured_sample_mass": {
+          "exclusiveMinimum": 0,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "measurement_basis": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original_unit": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "process_boundary": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quantity_type": {
+          "enum": [
+            "composition_fraction",
+            "concentration",
+            "absolute_material_mass",
+            "stage_extraction_yield",
+            "final_recovery_yield",
+            "economic_quantity",
+            "environmental_quantity",
+            "qualitative_evidence"
+          ]
+        },
+        "requested_estimation_scope": {
+          "enum": [
+            "study_evidence",
+            "sample_estimation"
+          ]
+        },
+        "sample_mass_unit": {
+          "enum": [
+            null,
+            "g",
+            "mg",
+            "kg",
+            "\u00b5g"
+          ]
+        },
+        "schema_version": {
+          "const": "scientific-request-v1"
+        },
+        "target": {
+          "enum": [
+            "component",
+            "device",
+            "pcb",
+            "study",
+            "unknown",
+            "waste"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "inventory_sample_id",
+        "target",
+        "aggregation",
+        "material",
+        "quantity_type",
+        "requested_estimation_scope"
+      ],
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/structured_input",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

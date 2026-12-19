@@ -14,6 +14,12 @@ class KnowledgeLookup:
         self.store, self.state_dir = store, state_dir
         self.vector_settings = vector_settings if vector_settings is not None else query_settings(config("qdrant"))
 
+        from .evidence_store import candidate_pair, CANDIDATES
+        schema = getattr(store, "postgres_schema", None)
+        collection = self.vector_settings.get("collection")
+        if schema is not None or collection in CANDIDATES:
+            candidate_pair(schema, collection)
+
     def evidence(self, filters=None, limit=50):
         filters = filters or {}
         audit_lookup = bool(filters.keys() & {"evidence_id", "verification_status"})

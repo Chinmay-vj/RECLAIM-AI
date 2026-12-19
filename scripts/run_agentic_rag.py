@@ -35,6 +35,8 @@ def main():
                         help="Use the frozen Phase 6.3 release or an explicit experimental configuration")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--corrected", action="store_true", help="Use the versioned applicability policy")
+    parser.add_argument("--scientific-candidate", action="store_true", help="Use the Phase 6.3.3 candidate explicitly")
+    parser.add_argument("--structured-request", type=Path, help="Evaluate validated structured Phase 7 evidence fields")
     parser.add_argument("--state-dir", type=Path, default=Path(config("rag_knowledge_base")["state_dir"]))
     parser.add_argument("--cache-dir", type=Path, default=ROOT / ".phase_6_2_cache")
     parser.add_argument("--config", type=Path)
@@ -45,6 +47,7 @@ def main():
     settings = config("phase_6_2")
     mode = args.mode
     corrected = args.corrected
+    scientific = args.scientific_candidate
     if mode in {"release", "release-v1"}:
         select_active_release = mode == "release"
         release = read_json(ROOT / "reports/phase_6_3/final_configuration.json")
@@ -52,9 +55,18 @@ def main():
             parser.error("The Phase 6.3 release decision did not meet its development guardrails")
         mode = release["mode"]
         settings = release["settings"]
-        corrected_release = ROOT / "reports/phase_6_3_1/final_configuration.json"
+        corrected_release = ROOT / "reports/phase_6_3_2/final_configuration.json"
         if select_active_release and corrected_release.is_file():
-            corrected = corrected or read_json(corrected_release).get("activated", False)
+            receipt = read_json(corrected_release)
+            corrected = corrected or (receipt.get("activated") is True
+                                      and receipt.get("active_release") == "reclaim-dense-rag-v1.2")
+        scientific_release = ROOT / "reports/phase_6_3_3/final_configuration.json"
+        if select_active_release and scientific_release.is_file():
+            receipt = read_json(scientific_release)
+            scientific = scientific or (receipt.get("activated") is True
+                                        and receipt.get("active_release") == "reclaim-dense-rag-v1.3")
+    if scientific:
+        mode = "E1"
     if args.config:
         import yaml
         overrides = yaml.safe_load(args.config.read_text(encoding="utf-8"))
@@ -103,8 +115,10 @@ def main():
             else:
                 print(json.dumps(metrics, indent=2))
             return int(not all(item["relevant_ranked_first"] for item in metrics.values()))
-        if args.inventory is None or args.query is None:
-            parser.error("--inventory and --query are required")
+        if args.inventory is None or (args.query is None) == (args.structured_request is None):
+            parser.error("--inventory and exactly one of --query or --structured-request are required")
+        if args.structured_request and (args.filter or args.component_id):
+            parser.error("Structured requests carry their own explicit scope")
         filters = {}
         for item in args.filter:
             name, separator, value = item.partition("=")
@@ -115,21 +129,33 @@ def main():
         qdrant["deployment"] = "local" if args.local else "server"
         os.environ.setdefault("RECLAIM_QDRANT_URL", "http://127.0.0.1:6333")
         cache = StageCache(args.cache_dir / "stages.sqlite3", settings["cache_entries"], progress)
-        try:
-            ollama = Ollama(llm_settings, progress)
-        except OllamaError as exc:
-            progress(str(exc))
-            ollama = None
+        ollama = None
+        if args.structured_request is None:
+            try:
+                ollama = Ollama(llm_settings, progress)
+            except OllamaError as exc:
+                progress(str(exc))
         with EvidenceStore(args.state_dir / config("evidence_database")["sqlite_file"], postgres=not args.local,
                            initialize=False, expected_postgres_identity=("reclaim_ai", "reclaim_rag", "public")) as store:
             lookup = KnowledgeLookup(store, args.state_dir, vector_settings=qdrant)
+            if args.structured_request:
+                from reclaim_ai.rag.structured_evidence import evaluate_structured
+                result = evaluate_structured(read_json(args.structured_request), read_json(args.inventory), lookup)
+                if args.output:
+                    write_json(args.output, result)
+                else:
+                    print(json.dumps(result, indent=2, allow_nan=False))
+                return 0
             metadata = lookup.index_metadata()
             if metadata is None:
                 raise ValueError("Scientific vector index metadata is unavailable")
             with VectorStore(args.state_dir / qdrant["directory"], qdrant, metadata["dense_dimension"],
                              create=False) as vectors:
                 engine_type = AgenticRAG
-                if corrected:
+                if scientific:
+                    from reclaim_ai.rag.scientific_rag import ScientificRAG
+                    engine_type = ScientificRAG
+                elif corrected:
                     from reclaim_ai.rag.applicable_rag import ApplicableRAG
                     engine_type = ApplicableRAG
                 engine = engine_type(HybridRetrieval(lookup, vectors, settings, cache, progress),

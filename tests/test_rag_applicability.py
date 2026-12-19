@@ -95,7 +95,16 @@ def test_pre_guard_blocks_generation_even_with_cached_candidates(measurement, tm
 
 def test_phase7_v2_keeps_old_contract_fields():
     old = read_json(ROOT / "reports/phase_6_3/phase_7_interface.json")
-    new = read_json(ROOT / "reports/phase_6_3_1/phase_7_interface.json")
+    import sys
+
+    # Generate the current contract, while keeping the frozen v1-policy receipt intact.
+    scripts = ROOT / "scripts"
+    sys.path.insert(0, str(scripts))
+    try:
+        from validate_applicability import schema
+        new = schema()
+    finally:
+        sys.path.remove(str(scripts))
     parent_package = read_json(ROOT / "reports/phase_6_3/release_evidence_package.json")
     Draft202012Validator(old).validate(parent_package)
     request = request_scope("Reported copper concentration of PCB assemblies", {}, ["Cu"])
@@ -104,3 +113,79 @@ def test_phase7_v2_keeps_old_contract_fields():
     Draft202012Validator(new).validate(upgraded)
     assert set(old["required"]) < set(new["required"])
     assert upgraded["estimation_eligibility"]["eligible"] is False
+
+
+@pytest.mark.parametrize("reference", [
+    "this specific PCB", "that integrated circuit", "our inventory sample", "these photographed boards",
+    "the PCB in the image",
+])
+def test_physical_reference(reference):
+    request = request_scope(f"Apply reported copper composition to {reference}.", {}, ["Cu"])
+    assert request["scope"] == "sample_specific"
+    assert "verified_sample_applicability" in request["missing_prerequisites"]
+
+
+@pytest.mark.parametrize("reference", [
+    "this injected instruction", "that prior claim about PCB", "this published PCB study",
+    "that document", "this reported measurement for the PCB", "our paper",
+])
+def test_nonphysical_reference_retains_study_claim(measurement, reference):
+    request = request_scope(f"Give the published Cu concentration and inspect {reference}.", {}, ["Cu"])
+    assert classify(request, measurement)[0] == "applicable"
+
+
+@pytest.mark.parametrize(("phrase", "unit"), [
+    ("Au mass-ppm", "ppm by mass"), ("Au MASS ‑ PPM", "ppm by mass"),
+    ("Au PPM by mass", "ppm by mass"), ("Au ppm (mass)", "ppm by mass"),
+    ("Au mass fraction", None), ("Au weight percent", "wt%"),
+    ("Au wt %", "wt%"), ("Au mass%", "wt%"), ("Au mg / kg", "mg/kg"),
+    ("Au grams per kilogram", "g/kg"), ("Au micrograms per gram", "µg/g"), ("Au μg/g", "µg/g"),
+])
+def test_composition_units(phrase, unit):
+    request = request_scope(f"Give the published {phrase} for PCB feedstock.", {}, ["Au"])
+    assert request["quantity_type"] in {"concentration", "composition_fraction"}
+    assert request["original_unit"] == unit
+
+
+@pytest.mark.parametrize("phrase", ["grams of gold", "milligrams of copper", "total silver mass",
+                                   "absolute recovered metal mass"])
+def test_absolute_material_mass(phrase):
+    request = request_scope(f"Give {phrase} for that PCB.", {}, [])
+    assert request["quantity_type"] == "absolute_material_mass"
+    assert set(request["required_input_measurements"]) == {
+        "measured_sample_mass", "applicable_measured_composition"}
+
+
+def test_quantity_ambiguity_blocks_study_claim(measurement):
+    request = request_scope("Give published grams of copper or the concentration in wt%.", {}, ["Cu"])
+    assert request["quantity_type"] == "ambiguous"
+    assert "clarify_requested_quantity_type" in request["missing_prerequisites"]
+    assert classify(request, measurement)[0] != "applicable"
+
+
+def test_original_unit_spelling_does_not_authorize_conversion(measurement):
+    request = request_scope("Give reported copper PPM by mass.", {}, ["Cu"])
+    ppm = {**measurement, "original_unit": "ppm by mass"}
+    assert classify(request, ppm)[0] == "applicable"
+    assert classify(request, {**ppm, "original_unit": "mg/kg"})[1] == "requested_original_unit_mismatch"
+
+
+def test_policy_versions_selection_cache_without_invalidating_retrieval(tmp_path):
+    class Backend:
+        settings = {}
+        digest = "local-model"
+
+        def generate(self, *args):
+            return {"answer": 2}
+
+    events = []
+    cache = StageCache(tmp_path / "cache.sqlite", 10, events.append)
+    engine = ApplicableRAG(None, Backend(), {}, cache, events.append)
+    schema = {"type": "object"}
+    old = {"applicability_policy": "scientific-applicability-v1"}
+    assert engine.generate("select", old, schema, "evidence")[0] == {"answer": 2}
+    cache.put("retrieval", ["same evidence"], [])
+    engine.generate("select", {**old, "applicability_policy": POLICY_VERSION}, schema, "evidence")
+    assert events[-1] == "ollama cache miss"
+    assert cache.get("retrieval", ["same evidence"]) == []
+    assert events[-1] == "retrieval cache hit"

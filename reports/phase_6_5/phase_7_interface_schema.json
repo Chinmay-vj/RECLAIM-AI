@@ -1,0 +1,683 @@
+{
+  "$defs": {
+    "Eligibility": {
+      "additionalProperties": false,
+      "properties": {
+        "blocking_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blocking Reasons",
+          "type": "array"
+        },
+        "monte_carlo_eligibility": {
+          "const": false,
+          "default": false,
+          "title": "Monte Carlo Eligibility",
+          "type": "boolean"
+        },
+        "sample_estimation_eligibility": {
+          "const": false,
+          "default": false,
+          "title": "Sample Estimation Eligibility",
+          "type": "boolean"
+        },
+        "scenario_eligibility": {
+          "title": "Scenario Eligibility",
+          "type": "boolean"
+        },
+        "study_reference": {
+          "title": "Study Reference",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "study_reference",
+        "scenario_eligibility",
+        "blocking_reasons"
+      ],
+      "title": "Eligibility",
+      "type": "object"
+    },
+    "Measurement": {
+      "additionalProperties": false,
+      "properties": {
+        "censoring": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Censoring"
+        },
+        "context_only": {
+          "title": "Context Only",
+          "type": "boolean"
+        },
+        "denominator": {
+          "title": "Denominator",
+          "type": "string"
+        },
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "evidence_status": {
+          "const": "source_checked",
+          "default": "source_checked",
+          "title": "Evidence Status",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "material": {
+          "enum": [
+            "Cu",
+            "Au",
+            "Ag"
+          ],
+          "title": "Material",
+          "type": "string"
+        },
+        "measurement_basis": {
+          "enum": [
+            "whole_board",
+            "bare_substrate",
+            "component_composition",
+            "measured_named_component_fraction",
+            "measured_connector_pin_fraction",
+            "crushed_pcb_feedstock",
+            "separation_concentrate_grade",
+            "method_reference_metallic_mixture",
+            "recovery_stage",
+            "processing_cost",
+            "unknown"
+          ],
+          "title": "Measurement Basis",
+          "type": "string"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Method"
+        },
+        "normalized_mass_fraction": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Normalized Mass Fraction"
+        },
+        "normalized_unit": {
+          "const": "kg/kg",
+          "default": "kg/kg",
+          "title": "Normalized Unit",
+          "type": "string"
+        },
+        "original_unit": {
+          "title": "Original Unit",
+          "type": "string"
+        },
+        "original_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Original Value"
+        },
+        "reported_symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reported Symbol"
+        },
+        "sample_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sample Count"
+        },
+        "source_doi": {
+          "title": "Source Doi",
+          "type": "string"
+        },
+        "source_fingerprint": {
+          "title": "Source Fingerprint",
+          "type": "string"
+        },
+        "source_locator": {
+          "additionalProperties": true,
+          "title": "Source Locator",
+          "type": "object"
+        },
+        "study_group_id": {
+          "title": "Study Group Id",
+          "type": "string"
+        },
+        "uncertainty_origin": {
+          "enum": [
+            "reported",
+            "unknown"
+          ],
+          "title": "Uncertainty Origin",
+          "type": "string"
+        },
+        "uncertainty_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Uncertainty Type"
+        },
+        "uncertainty_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Uncertainty Value"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "material",
+        "study_group_id",
+        "source_doi",
+        "source_locator",
+        "source_fingerprint",
+        "measurement_basis",
+        "denominator",
+        "method",
+        "original_value",
+        "original_unit",
+        "normalized_mass_fraction",
+        "reported_symbol",
+        "censoring",
+        "uncertainty_value",
+        "uncertainty_type",
+        "uncertainty_origin",
+        "sample_count",
+        "limitations",
+        "context_only"
+      ],
+      "title": "Measurement",
+      "type": "object"
+    },
+    "Request": {
+      "additionalProperties": false,
+      "properties": {
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "doi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doi"
+        },
+        "illustrative_fractions": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "enum": [
+              "Cu",
+              "Au",
+              "Ag"
+            ]
+          },
+          "title": "Illustrative Fractions",
+          "type": "object"
+        },
+        "input_mass": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Mass"
+        },
+        "input_mass_origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "user_supplied_unverified",
+                "hypothetical"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Mass Origin"
+        },
+        "input_mass_unit": {
+          "anyOf": [
+            {
+              "enum": [
+                "mg",
+                "g",
+                "kg"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Mass Unit"
+        },
+        "intent": {
+          "default": "reference",
+          "enum": [
+            "reference",
+            "conditional",
+            "illustrative",
+            "sample"
+          ],
+          "title": "Intent",
+          "type": "string"
+        },
+        "mass_basis": {
+          "anyOf": [
+            {
+              "enum": [
+                "whole_board",
+                "bare_substrate",
+                "component_composition",
+                "measured_named_component_fraction",
+                "measured_connector_pin_fraction",
+                "crushed_pcb_feedstock",
+                "separation_concentrate_grade",
+                "method_reference_metallic_mixture",
+                "recovery_stage",
+                "processing_cost",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mass Basis"
+        },
+        "materials": {
+          "items": {
+            "enum": [
+              "Cu",
+              "Au",
+              "Ag"
+            ],
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Materials",
+          "type": "array"
+        },
+        "measurement_basis": {
+          "enum": [
+            "whole_board",
+            "bare_substrate",
+            "component_composition",
+            "measured_named_component_fraction",
+            "measured_connector_pin_fraction",
+            "crushed_pcb_feedstock",
+            "separation_concentrate_grade",
+            "method_reference_metallic_mixture",
+            "recovery_stage",
+            "processing_cost",
+            "unknown"
+          ],
+          "title": "Measurement Basis",
+          "type": "string"
+        },
+        "original_unit": {
+          "anyOf": [
+            {
+              "enum": [
+                "%",
+                "wt%",
+                "wt.%",
+                "mass%",
+                "g/t",
+                "kg/t",
+                "ppm",
+                "mg/kg",
+                "ppm by mass",
+                "g/kg",
+                "mg/g"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Original Unit"
+        },
+        "population": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Population"
+        },
+        "table": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Table"
+        }
+      },
+      "required": [
+        "materials",
+        "measurement_basis"
+      ],
+      "title": "Request",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "alternatives": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Alternatives",
+      "type": "array"
+    },
+    "applicability_status": {
+      "enum": [
+        "conditional_only",
+        "reference_only",
+        "unsupported"
+      ],
+      "title": "Applicability Status",
+      "type": "string"
+    },
+    "assumption_status": {
+      "enum": [
+        "explicit",
+        "absent"
+      ],
+      "title": "Assumption Status",
+      "type": "string"
+    },
+    "component_inventory": {
+      "items": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "title": "Component Inventory",
+      "type": "array"
+    },
+    "corpus_fingerprint": {
+      "const": "761f1c58c5b883b5895d195bbcbdc0d556359daba6f4a5e92c46e4b2b91aacbc",
+      "default": "761f1c58c5b883b5895d195bbcbdc0d556359daba6f4a5e92c46e4b2b91aacbc",
+      "title": "Corpus Fingerprint",
+      "type": "string"
+    },
+    "corroboration_status": {
+      "const": "pending",
+      "default": "pending",
+      "title": "Corroboration Status",
+      "type": "string"
+    },
+    "coverage": {
+      "enum": [
+        "complete",
+        "partial",
+        "none"
+      ],
+      "title": "Coverage",
+      "type": "string"
+    },
+    "eligibility": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Eligibility"
+      },
+      "propertyNames": {
+        "enum": [
+          "Cu",
+          "Au",
+          "Ag"
+        ]
+      },
+      "title": "Eligibility",
+      "type": "object"
+    },
+    "evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "evidence_records": {
+      "items": {
+        "$ref": "#/$defs/Measurement"
+      },
+      "title": "Evidence Records",
+      "type": "array"
+    },
+    "evidence_status": {
+      "enum": [
+        "source_checked",
+        "illustrative",
+        "missing"
+      ],
+      "title": "Evidence Status",
+      "type": "string"
+    },
+    "human_review_status": {
+      "const": "pending",
+      "default": "pending",
+      "title": "Human Review Status",
+      "type": "string"
+    },
+    "inventory_fingerprint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Inventory Fingerprint"
+    },
+    "inventory_reference": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Inventory Reference"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "operating_mode": {
+      "const": "REVIEW",
+      "default": "REVIEW",
+      "title": "Operating Mode",
+      "type": "string"
+    },
+    "policy_version": {
+      "const": "review-6.5-v1",
+      "default": "review-6.5-v1",
+      "title": "Policy Version",
+      "type": "string"
+    },
+    "provenance": {
+      "const": "observations_only_no_mass_or_identity_verification",
+      "default": "observations_only_no_mass_or_identity_verification",
+      "title": "Provenance",
+      "type": "string"
+    },
+    "request": {
+      "$ref": "#/$defs/Request"
+    },
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "scenario_id": {
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "scenario_type": {
+      "enum": [
+        "LITERATURE_REFERENCE",
+        "CONDITIONAL_LITERATURE_SCENARIO",
+        "ILLUSTRATIVE_SCENARIO",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "title": "Scenario Type",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "phase7-input-v1",
+      "default": "phase7-input-v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "scientific_release_status": {
+      "const": "deferred",
+      "default": "deferred",
+      "title": "Scientific Release Status",
+      "type": "string"
+    },
+    "selected_study": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Selected Study"
+    },
+    "selection_reason": {
+      "title": "Selection Reason",
+      "type": "string"
+    },
+    "study_group_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Study Group Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "request_id",
+    "scenario_id",
+    "scenario_type",
+    "request",
+    "inventory_reference",
+    "inventory_fingerprint",
+    "component_inventory",
+    "selected_study",
+    "selection_reason",
+    "alternatives",
+    "evidence_records",
+    "evidence_ids",
+    "study_group_ids",
+    "eligibility",
+    "coverage",
+    "evidence_status",
+    "assumption_status",
+    "applicability_status",
+    "limitations"
+  ],
+  "title": "Package",
+  "type": "object"
+}

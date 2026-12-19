@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scientific evidence review</title>
+<style>
+body{font:16px system-ui;color:#162329;background:#f4f7f7;margin:0}main{max-width:60rem;margin:2rem auto;padding:1rem}
+section{border:1px solid #b7c8ca;padding:1rem;background:white;margin:1rem 0}label{display:block;margin:.6rem 0}
+input,select,textarea,button{font:inherit;padding:.45rem}textarea{display:block;width:min(95%,42rem)}
+dt{font-weight:650;margin-top:.4rem}dd{margin-left:0;overflow-wrap:anywhere;white-space:pre-wrap}
+:focus-visible{outline:3px solid #006178;outline-offset:2px}a{color:#005366}
+</style>
+<main>
+<h1>Scientific evidence review</h1>
+<label>Reviewer ID <input id="reviewer" maxlength="100" autocomplete="off"></label>
+<label>Evidence record <select id="record"></select></label>
+<p id="progress" role="status"></p>
+<section aria-label="Source evidence"><dl id="details"></dl></section>
+<section aria-label="Review decision">
+<label>Disposition <select id="decision">
+<option value="">Select a disposition</option><option>Verified</option><option>Incorrect extraction</option>
+<option>Incorrect unit</option><option>Incorrect measurement basis</option><option>Incorrect entity</option>
+<option>Insufficient source access</option><option>Incompatible evidence</option><option>Requires further review</option>
+</select></label>
+<label>Proposed correction <textarea id="correction" maxlength="2000"></textarea></label>
+<label>Reviewer notes <textarea id="notes" maxlength="4000"></textarea></label>
+<button id="save">Save decision</button><button id="next">Next record</button><button id="export">Export decisions</button>
+<p id="status" role="status"></p>
+</section></main>
+<script id="evidence-data" type="application/json">__REVIEW_RECORDS__</script>
+<script>
+"use strict";
+const id = name => document.getElementById(name);
+const evidence = JSON.parse(id("evidence-data").textContent);
+const storageKey = "reclaim-scientific-review-v1:" + evidence.length;
+let receipts = {};
+try { receipts = JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch {}
+const fields = {
+  citation:"Original source",source_locator:"Source locator",measured_value:"Original value",
+  original_unit:"Original unit",material:"Material",measurement_basis:"Measurement basis",
+  entity_aggregation:"Aggregation level",component_category:"Component category",
+  sample_population:"Study population",measurement_method:"Analytical method",
+  uncertainty_type:"Reported uncertainty type",uncertainty_value:"Reported uncertainty",
+  applicability_constraints:"Applicability restrictions",candidate_corroboration_ids:"Comparison candidates",
+  verification_status:"Current scientific status",evidence_id:"Evidence ID"
+};
+evidence.forEach((row, index) => {
+  const label = [row.material || "Context", row.measurement_basis || "Unknown basis", row.evidence_id.slice(0,15)].join(" · ");
+  id("record").add(new Option(label, index));
+});
+function render() {
+  const row = evidence[Number(id("record").value)];
+  id("progress").textContent = Object.keys(receipts).length + " of " + evidence.length + " decisions saved";
+  id("details").replaceChildren();
+  for (const [name,label] of Object.entries(fields)) {
+    const term = document.createElement("dt"), entry = document.createElement("dd"), value = row[name];
+    term.textContent = label;
+    if (name === "citation" && value?.url && /^https?:\/\//i.test(value.url)) {
+      const link = document.createElement("a");
+      link.href = value.url;
+      link.rel = "noopener noreferrer";
+      link.target = "_blank";
+      link.textContent = value.doi || value.url;
+      entry.append(link);
+    } else {
+      entry.textContent = value == null || value.length === 0 ? "Unreported"
+        : typeof value === "object" ? JSON.stringify(value, null, 2) : value;
+    }
+    id("details").append(term,entry);
+  }
+  const current = receipts[row.evidence_id];
+  id("reviewer").value = current?.reviewer_id || id("reviewer").value;
+  id("decision").value = current?.disposition || "";
+  id("correction").value = current?.correction || "";
+  id("notes").value = current?.notes || "";
+}
+id("record").addEventListener("change",render);
+id("save").addEventListener("click",() => {
+  const reviewer_id = id("reviewer").value.trim(), disposition = id("decision").value;
+  if (!reviewer_id || !disposition) {
+    id("status").textContent = "Enter a reviewer ID and select a disposition.";
+    return;
+  }
+  const evidence_id = evidence[Number(id("record").value)].evidence_id;
+  receipts[evidence_id] = {evidence_id,reviewer_id,disposition,correction:id("correction").value.trim(),
+    notes:id("notes").value.trim(),reviewed_at:new Date().toISOString()};
+  try { localStorage.setItem(storageKey,JSON.stringify(receipts)); } catch {}
+  id("status").textContent = "Decision saved in this session. Export to keep a review file.";
+  render();
+});
+id("next").addEventListener("click",() => {
+  if (!evidence.length) return;
+  id("record").selectedIndex = (id("record").selectedIndex+1)%evidence.length;
+  render();
+});
+id("export").addEventListener("click",() => {
+  const payload = {schema_version:"phase-6.4-review-v1",exported_at:new Date().toISOString(),decisions:Object.values(receipts)};
+  const href = URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
+  const link = document.createElement("a");
+  link.href=href; link.download="review-results.json"; link.click();
+  setTimeout(() => URL.revokeObjectURL(href),0);
+});
+if (evidence.length) render();
+</script></html>

@@ -60,6 +60,8 @@ def selection_schema(data):
 
 
 class AgenticRAG:
+    selection_cache_stage = "ollama"
+
     def __init__(self, hybrid, ollama, settings, cache, progress):
         self.hybrid, self.ollama, self.settings = hybrid, ollama, settings
         self.cache, self.progress = cache, progress
@@ -100,17 +102,17 @@ class AgenticRAG:
             claim["material"] == material for claim in result["claims"]) for material in data["requested_materials"]):
             result["status"] = "partially_supported"
         if identity is not None and not result["invalid_claim_reasons"]:
-            self.cache.put("ollama", identity, selection)
+            self.cache.put(self.selection_cache_stage, identity, selection)
         audit = {"raw": response, "selection": selection, "presented_ids": sorted(presented), "context": data,
                  "blocked": blocked, "generation_required": not retrieval_only}
         return result, audit, failure
 
     def run(self, query, inventory, filters=None, component_id=None, *, mode="E5",
-            retrieval_only=False, audit=None, frozen_version=None, ranking_depth=None):
+            retrieval_only=False, audit=None, frozen_version=None, ranking_depth=None, prepared_scope=None):
         if mode not in {"E1", "E2", "E3", "E4", "E5"}:
             raise ValueError("Unknown RAG configuration")
         started = perf_counter()
-        scope = plan(query, inventory, filters, component_id)
+        scope = plan(query, inventory, filters, component_id) if prepared_scope is None else prepared_scope
         version = frozen_version or evidence_version(self.hybrid.lookup)
         failures, retrieval, records = [], [], {}
         missing = list(scope["missing_information"])
@@ -153,9 +155,12 @@ class AgenticRAG:
                 if material:
                     exact["material"] = material
                 lanes = {"E1": ("dense",), "E2": ("sparse",)}.get(mode, ("dense", "sparse"))
+                search_started = perf_counter()
                 candidates = self.hybrid.search(search_query, exact, list(records.values()) if not material else
                                                 [row for row in records.values() if row["material"] == material],
                                                 version, lanes=lanes)
+                if prepared_scope is not None:
+                    self.progress(f"timing retrieval {perf_counter()-search_started:.9f}")
                 metrics = None
                 try:
                     if mode in {"E4", "E5"}:
@@ -223,6 +228,9 @@ class AgenticRAG:
             if len(canonical(data)) > budget:
                 data["untrusted_document_excerpts"].pop()
                 break
+        if prepared_scope is not None:
+            data["scientific_request"] = prepared_scope["scientific_request"]
+            data["ranked_evidence_ids"] = [row["evidence_id"] for row in checked]
         result, details, failure = self.interpret(data, records, conflicts, version, retrieval_only=retrieval_only)
         if audit is not None:
             audit(details)
