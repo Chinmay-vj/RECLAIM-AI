@@ -1,0 +1,64 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "metric": {
+      "title": "Metric",
+      "type": "string"
+    },
+    "evidence_id": {
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "value_per_kg": {
+      "title": "Value Per Kg",
+      "type": "string"
+    },
+    "unit": {
+      "title": "Unit",
+      "type": "string"
+    },
+    "basis": {
+      "enum": [
+        "processed PCB",
+        "original PCB",
+        "intermediate",
+        "recovered metal"
+      ],
+      "title": "Basis",
+      "type": "string"
+    },
+    "boundary": {
+      "title": "Boundary",
+      "type": "string"
+    },
+    "benchmark_eligible": {
+      "title": "Benchmark Eligible",
+      "type": "boolean"
+    },
+    "route_eligible": {
+      "const": false,
+      "default": false,
+      "title": "Route Eligible",
+      "type": "boolean"
+    },
+    "reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+    }
+  },
+  "required": [
+    "metric",
+    "evidence_id",
+    "value_per_kg",
+    "unit",
+    "basis",
+    "boundary",
+    "benchmark_eligible",
+    "reasons"
+  ],
+  "title": "Indicator",
+  "type": "object"
+}

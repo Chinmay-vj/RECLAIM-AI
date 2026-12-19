@@ -1,0 +1,95 @@
+{
+  "scenario": "refined-demo",
+  "route": "joint",
+  "saleable": true,
+  "boundary": "Hypothetical refined output with unchanged metal content. Refining, consumables and residual handling included in processing. Other listed costs separate.",
+  "payable": {
+    "Cu": "0.95",
+    "Au": "0.95",
+    "Ag": "0.95"
+  },
+  "costs": [
+    {
+      "category": "collection",
+      "amount": "1.50",
+      "status": "assumed",
+      "currency": "EUR",
+      "unit": "per_kg_PCB",
+      "scenario": "refined-demo",
+      "provenance": "synthetic",
+      "scope": "collection"
+    },
+    {
+      "category": "transportation",
+      "amount": "2.00",
+      "status": "assumed",
+      "currency": "EUR",
+      "unit": "per_kg_PCB",
+      "scenario": "refined-demo",
+      "provenance": "synthetic",
+      "scope": "transportation"
+    },
+    {
+      "category": "processing",
+      "amount": "12.00",
+      "status": "assumed",
+      "currency": "EUR",
+      "unit": "per_kg_PCB",
+      "scenario": "refined-demo",
+      "provenance": "synthetic",
+      "scope": "Processing including consumables and residual handling, excluding the other listed expenses"
+    },
+    {
+      "category": "electricity",
+      "amount": "2.50",
+      "status": "assumed",
+      "currency": "EUR",
+      "unit": "per_kg_PCB",
+      "scenario": "refined-demo",
+      "provenance": "synthetic",
+      "scope": "electricity"
+    },
+    {
+      "category": "labour",
+      "amount": "4.00",
+      "status": "assumed",
+      "currency": "EUR",
+      "unit": "per_kg_PCB",
+      "scenario": "refined-demo",
+      "provenance": "synthetic",
+      "scope": "labour"
+    },
+    {
+      "category": "other",
+      "amount": "1.00",
+      "status": "assumed",
+      "currency": "EUR",
+      "unit": "per_kg_PCB",
+      "scenario": "refined-demo",
+      "provenance": "synthetic",
+      "scope": "other"
+    },
+    {
+      "category": "consumables",
+      "amount": null,
+      "status": "included",
+      "included_in": "processing",
+      "currency": "EUR",
+      "unit": "per_kg_PCB",
+      "scenario": "refined-demo",
+      "provenance": "synthetic",
+      "scope": "consumables"
+    },
+    {
+      "category": "residual_handling",
+      "amount": null,
+      "status": "included",
+      "included_in": "processing",
+      "currency": "EUR",
+      "unit": "per_kg_PCB",
+      "scenario": "refined-demo",
+      "provenance": "synthetic",
+      "scope": "residual_handling"
+    }
+  ]
+}

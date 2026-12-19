@@ -1,0 +1,1007 @@
+{
+  "$defs": {
+    "Commercial": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario": {
+          "title": "Scenario",
+          "type": "string"
+        },
+        "route": {
+          "const": "joint",
+          "title": "Route",
+          "type": "string"
+        },
+        "saleable": {
+          "title": "Saleable",
+          "type": "boolean"
+        },
+        "boundary": {
+          "minLength": 1,
+          "title": "Boundary",
+          "type": "string"
+        },
+        "payable": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "propertyNames": {
+            "enum": [
+              "Cu",
+              "Au",
+              "Ag"
+            ]
+          },
+          "title": "Payable",
+          "type": "object"
+        },
+        "costs": {
+          "items": {
+            "$ref": "#/$defs/Expense"
+          },
+          "title": "Costs",
+          "type": "array"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Period"
+        },
+        "throughput_kg_per_period": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Throughput Kg Per Period"
+        }
+      },
+      "required": [
+        "scenario",
+        "route",
+        "saleable",
+        "boundary",
+        "payable",
+        "costs"
+      ],
+      "title": "Commercial",
+      "type": "object"
+    },
+    "Efficiency": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "percent",
+            "fraction"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "const": "synthetic",
+          "title": "Provenance",
+          "type": "string"
+        },
+        "basis": {
+          "const": "incoming_stage_metal",
+          "title": "Basis",
+          "type": "string"
+        },
+        "triangular_fraction": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Triangular Fraction"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "provenance",
+        "basis"
+      ],
+      "title": "Efficiency",
+      "type": "object"
+    },
+    "Expense": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "collection",
+            "transportation",
+            "processing",
+            "electricity",
+            "labour",
+            "other",
+            "consumables",
+            "residual_handling"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "amount": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Amount"
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "assumed",
+            "explicit_zero",
+            "not_applicable",
+            "included",
+            "measured"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "included_in": {
+          "anyOf": [
+            {
+              "enum": [
+                "collection",
+                "transportation",
+                "processing",
+                "electricity",
+                "labour",
+                "other",
+                "consumables",
+                "residual_handling"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Included In"
+        },
+        "currency": {
+          "enum": [
+            "EUR",
+            "USD"
+          ],
+          "title": "Currency",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "per_kg_PCB",
+            "per_period"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Period"
+        },
+        "scenario": {
+          "title": "Scenario",
+          "type": "string"
+        },
+        "provenance": {
+          "enum": [
+            "synthetic",
+            "independent_measurement",
+            "unknown"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "scope": {
+          "minLength": 1,
+          "title": "Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "amount",
+        "status",
+        "currency",
+        "unit",
+        "scenario",
+        "provenance",
+        "scope"
+      ],
+      "title": "Expense",
+      "type": "object"
+    },
+    "Finance": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ILLUSTRATIVE",
+            "UNAVAILABLE"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "payable_by_metal": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "propertyNames": {
+            "enum": [
+              "Cu",
+              "Au",
+              "Ag"
+            ]
+          },
+          "title": "Payable By Metal",
+          "type": "object"
+        },
+        "revenue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revenue"
+        },
+        "costs": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Costs"
+        },
+        "profit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profit"
+        },
+        "margin_percent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Margin Percent"
+        },
+        "break_even_expenditure": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Break Even Expenditure"
+        },
+        "break_even_processing": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Break Even Processing"
+        },
+        "break_even_kg_per_period": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Break Even Kg Per Period"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Period"
+        }
+      },
+      "required": [
+        "status",
+        "reasons"
+      ],
+      "title": "Finance",
+      "type": "object"
+    },
+    "Indicator": {
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "title": "Metric",
+          "type": "string"
+        },
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "value_per_kg": {
+          "title": "Value Per Kg",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "processed PCB",
+            "original PCB",
+            "intermediate",
+            "recovered metal"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "boundary": {
+          "title": "Boundary",
+          "type": "string"
+        },
+        "benchmark_eligible": {
+          "title": "Benchmark Eligible",
+          "type": "boolean"
+        },
+        "route_eligible": {
+          "const": false,
+          "default": false,
+          "title": "Route Eligible",
+          "type": "boolean"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "metric",
+        "evidence_id",
+        "value_per_kg",
+        "unit",
+        "basis",
+        "boundary",
+        "benchmark_eligible",
+        "reasons"
+      ],
+      "title": "Indicator",
+      "type": "object"
+    },
+    "Line": {
+      "additionalProperties": false,
+      "properties": {
+        "mass_g": {
+          "title": "Mass G",
+          "type": "string"
+        },
+        "mass_kg": {
+          "title": "Mass Kg",
+          "type": "string"
+        },
+        "quote": {
+          "$ref": "#/$defs/Quote"
+        },
+        "gross": {
+          "title": "Gross",
+          "type": "string"
+        },
+        "percent_of_subtotal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Percent Of Subtotal"
+        }
+      },
+      "required": [
+        "mass_g",
+        "mass_kg",
+        "quote",
+        "gross",
+        "percent_of_subtotal"
+      ],
+      "title": "Line",
+      "type": "object"
+    },
+    "Quote": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "period": {
+          "title": "Period",
+          "type": "integer"
+        },
+        "currency": {
+          "title": "Currency",
+          "type": "string"
+        },
+        "product": {
+          "const": "quoted metal equivalent",
+          "default": "quoted metal equivalent",
+          "title": "Product",
+          "type": "string"
+        },
+        "material": {
+          "enum": [
+            "Cu",
+            "Au",
+            "Ag"
+          ],
+          "title": "Material",
+          "type": "string"
+        },
+        "per_kg": {
+          "title": "Per Kg",
+          "type": "string"
+        },
+        "original": {
+          "title": "Original",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "basis": {
+          "title": "Basis",
+          "type": "string"
+        },
+        "verification": {
+          "title": "Verification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "source_id",
+        "period",
+        "currency",
+        "material",
+        "per_kg",
+        "original",
+        "unit",
+        "basis",
+        "verification"
+      ],
+      "title": "Quote",
+      "type": "object"
+    },
+    "Route": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_.-]{1,60}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "display_name": {
+          "minLength": 1,
+          "title": "Display Name",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[A-Za-z0-9_.-]{1,60}$",
+          "title": "Version",
+          "type": "string"
+        },
+        "family": {
+          "enum": [
+            "MECHANICAL",
+            "HYDROMETALLURGICAL",
+            "PYROMETALLURGICAL",
+            "HYBRID",
+            "CUSTOM"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "feedstock": {
+          "enum": [
+            "whole_board",
+            "measured_named_component_fraction"
+          ],
+          "title": "Feedstock",
+          "type": "string"
+        },
+        "population": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Population"
+        },
+        "materials": {
+          "items": {
+            "enum": [
+              "Cu",
+              "Au",
+              "Ag"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Materials",
+          "type": "array"
+        },
+        "stages": {
+          "items": {
+            "$ref": "#/$defs/Stage"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Stages",
+          "type": "array"
+        },
+        "boundary": {
+          "minLength": 1,
+          "title": "Boundary",
+          "type": "string"
+        },
+        "assumptions": {
+          "minLength": 1,
+          "title": "Assumptions",
+          "type": "string"
+        },
+        "scientific_approved": {
+          "const": false,
+          "default": false,
+          "title": "Scientific Approved",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "display_name",
+        "version",
+        "family",
+        "feedstock",
+        "population",
+        "materials",
+        "stages",
+        "boundary",
+        "assumptions"
+      ],
+      "title": "Route",
+      "type": "object"
+    },
+    "Stage": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_.-]{1,60}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "incoming": {
+          "pattern": "^[A-Za-z0-9_.-]{1,60}$",
+          "title": "Incoming",
+          "type": "string"
+        },
+        "selected": {
+          "pattern": "^[A-Za-z0-9_.-]{1,60}$",
+          "title": "Selected",
+          "type": "string"
+        },
+        "product": {
+          "enum": [
+            "intermediate_concentrate",
+            "extracted_fraction",
+            "refined_material",
+            "unrecovered_material",
+            "residual_material",
+            "unknown"
+          ],
+          "title": "Product",
+          "type": "string"
+        },
+        "efficiencies": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Efficiency"
+          },
+          "propertyNames": {
+            "enum": [
+              "Cu",
+              "Au",
+              "Ag"
+            ]
+          },
+          "title": "Efficiencies",
+          "type": "object"
+        },
+        "evidence_ids": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "propertyNames": {
+            "enum": [
+              "Cu",
+              "Au",
+              "Ag"
+            ]
+          },
+          "title": "Evidence Ids",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "incoming",
+        "selected",
+        "product",
+        "efficiencies"
+      ],
+      "title": "Stage",
+      "type": "object"
+    },
+    "Valuation": {
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "const": "Historical theoretical metal value",
+          "default": "Historical theoretical metal value",
+          "title": "Classification",
+          "type": "string"
+        },
+        "currency": {
+          "title": "Currency",
+          "type": "string"
+        },
+        "period": {
+          "title": "Period",
+          "type": "integer"
+        },
+        "materials": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Line"
+          },
+          "propertyNames": {
+            "enum": [
+              "Cu",
+              "Au",
+              "Ag"
+            ]
+          },
+          "title": "Materials",
+          "type": "object"
+        },
+        "missing": {
+          "items": {
+            "enum": [
+              "Cu",
+              "Au",
+              "Ag"
+            ],
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "subtotal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Subtotal"
+        },
+        "total": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Total"
+        }
+      },
+      "required": [
+        "currency",
+        "period",
+        "materials",
+        "missing",
+        "subtotal",
+        "total"
+      ],
+      "title": "Valuation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "economic-review-v1",
+      "default": "economic-review-v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "engine_version": {
+      "const": "8.2.0",
+      "default": "8.2.0",
+      "title": "Engine Version",
+      "type": "string"
+    },
+    "calculation_id": {
+      "title": "Calculation Id",
+      "type": "string"
+    },
+    "operating_mode": {
+      "const": "REVIEW",
+      "default": "REVIEW",
+      "title": "Operating Mode",
+      "type": "string"
+    },
+    "scientific_approved": {
+      "const": false,
+      "default": false,
+      "title": "Scientific Approved",
+      "type": "boolean"
+    },
+    "recovery_fingerprint": {
+      "const": "33e2145f8c97adb755f1120be20ed03627f2177264f2954df03c076448fad18f",
+      "default": "33e2145f8c97adb755f1120be20ed03627f2177264f2954df03c076448fad18f",
+      "title": "Recovery Fingerprint",
+      "type": "string"
+    },
+    "corpus": {
+      "default": "761f1c58c5b883b5895d195bbcbdc0d556359daba6f4a5e92c46e4b2b91aacbc",
+      "title": "Corpus",
+      "type": "string"
+    },
+    "scenario": {
+      "title": "Scenario",
+      "type": "string"
+    },
+    "route": {
+      "$ref": "#/$defs/Route"
+    },
+    "scope": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Scope",
+      "type": "array"
+    },
+    "physical_basis": {
+      "additionalProperties": true,
+      "title": "Physical Basis",
+      "type": "object"
+    },
+    "provenance": {
+      "additionalProperties": true,
+      "title": "Provenance",
+      "type": "object"
+    },
+    "valuation": {
+      "$ref": "#/$defs/Valuation"
+    },
+    "commercial": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Commercial"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "financial": {
+      "$ref": "#/$defs/Finance"
+    },
+    "benchmarks": {
+      "items": {
+        "$ref": "#/$defs/Indicator"
+      },
+      "title": "Benchmarks",
+      "type": "array"
+    },
+    "environmental_boundary": {
+      "title": "Environmental Boundary",
+      "type": "string"
+    },
+    "missing_indicators": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Indicators",
+      "type": "array"
+    },
+    "statistics": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Statistics",
+      "type": "object"
+    },
+    "sensitivity": {
+      "additionalProperties": {
+        "items": {},
+        "type": "array"
+      },
+      "title": "Sensitivity",
+      "type": "object"
+    },
+    "convergence": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Convergence",
+      "type": "object"
+    },
+    "risk": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Risk"
+    },
+    "replay": {
+      "additionalProperties": true,
+      "title": "Replay",
+      "type": "object"
+    },
+    "objectives": {
+      "additionalProperties": true,
+      "title": "Objectives",
+      "type": "object"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "blocking_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Blocking Reasons",
+      "type": "array"
+    }
+  },
+  "required": [
+    "calculation_id",
+    "scenario",
+    "route",
+    "scope",
+    "physical_basis",
+    "provenance",
+    "valuation",
+    "commercial",
+    "financial",
+    "benchmarks",
+    "environmental_boundary",
+    "missing_indicators",
+    "statistics",
+    "sensitivity",
+    "convergence",
+    "risk",
+    "replay",
+    "objectives",
+    "warnings",
+    "blocking_reasons"
+  ],
+  "title": "Handoff",
+  "type": "object"
+}

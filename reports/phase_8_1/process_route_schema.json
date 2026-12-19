@@ -1,0 +1,241 @@
+{
+  "$defs": {
+    "Efficiency": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "enum": [
+            "percent",
+            "fraction"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "provenance": {
+          "const": "synthetic",
+          "title": "Provenance",
+          "type": "string"
+        },
+        "basis": {
+          "const": "incoming_stage_metal",
+          "title": "Basis",
+          "type": "string"
+        },
+        "triangular_fraction": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Triangular Fraction"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "provenance",
+        "basis"
+      ],
+      "title": "Efficiency",
+      "type": "object"
+    },
+    "Stage": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_.-]{1,60}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "incoming": {
+          "pattern": "^[A-Za-z0-9_.-]{1,60}$",
+          "title": "Incoming",
+          "type": "string"
+        },
+        "selected": {
+          "pattern": "^[A-Za-z0-9_.-]{1,60}$",
+          "title": "Selected",
+          "type": "string"
+        },
+        "product": {
+          "enum": [
+            "intermediate_concentrate",
+            "extracted_fraction",
+            "refined_material",
+            "unrecovered_material",
+            "residual_material",
+            "unknown"
+          ],
+          "title": "Product",
+          "type": "string"
+        },
+        "efficiencies": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Efficiency"
+          },
+          "propertyNames": {
+            "enum": [
+              "Cu",
+              "Au",
+              "Ag"
+            ]
+          },
+          "title": "Efficiencies",
+          "type": "object"
+        },
+        "evidence_ids": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "propertyNames": {
+            "enum": [
+              "Cu",
+              "Au",
+              "Ag"
+            ]
+          },
+          "title": "Evidence Ids",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "incoming",
+        "selected",
+        "product",
+        "efficiencies"
+      ],
+      "title": "Stage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^[A-Za-z0-9_.-]{1,60}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "display_name": {
+      "minLength": 1,
+      "title": "Display Name",
+      "type": "string"
+    },
+    "version": {
+      "pattern": "^[A-Za-z0-9_.-]{1,60}$",
+      "title": "Version",
+      "type": "string"
+    },
+    "family": {
+      "enum": [
+        "MECHANICAL",
+        "HYDROMETALLURGICAL",
+        "PYROMETALLURGICAL",
+        "HYBRID",
+        "CUSTOM"
+      ],
+      "title": "Family",
+      "type": "string"
+    },
+    "feedstock": {
+      "enum": [
+        "whole_board",
+        "measured_named_component_fraction"
+      ],
+      "title": "Feedstock",
+      "type": "string"
+    },
+    "population": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Population"
+    },
+    "materials": {
+      "items": {
+        "enum": [
+          "Cu",
+          "Au",
+          "Ag"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Materials",
+      "type": "array"
+    },
+    "stages": {
+      "items": {
+        "$ref": "#/$defs/Stage"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Stages",
+      "type": "array"
+    },
+    "boundary": {
+      "minLength": 1,
+      "title": "Boundary",
+      "type": "string"
+    },
+    "assumptions": {
+      "minLength": 1,
+      "title": "Assumptions",
+      "type": "string"
+    },
+    "scientific_approved": {
+      "const": false,
+      "default": false,
+      "title": "Scientific Approved",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "display_name",
+    "version",
+    "family",
+    "feedstock",
+    "population",
+    "materials",
+    "stages",
+    "boundary",
+    "assumptions"
+  ],
+  "title": "Route",
+  "type": "object"
+}

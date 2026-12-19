@@ -1,0 +1,155 @@
+{
+  "single": {
+    "version": "1",
+    "family": "CUSTOM",
+    "feedstock": "whole_board",
+    "population": null,
+    "materials": [
+      "Cu",
+      "Au",
+      "Ag"
+    ],
+    "boundary": "feed to selected metal fraction",
+    "assumptions": "Hypothetical incoming metal fractions. Independent of composition, mass and other efficiencies.",
+    "id": "single",
+    "display_name": "Single selection",
+    "stages": [
+      {
+        "id": "selection",
+        "incoming": "feed",
+        "selected": "product",
+        "product": "unknown",
+        "efficiencies": {
+          "Cu": {
+            "value": 90,
+            "unit": "percent",
+            "provenance": "synthetic",
+            "basis": "incoming_stage_metal",
+            "triangular_fraction": [
+              0.85,
+              0.9,
+              0.95
+            ]
+          },
+          "Au": {
+            "value": 85,
+            "unit": "percent",
+            "provenance": "synthetic",
+            "basis": "incoming_stage_metal",
+            "triangular_fraction": [
+              0.8,
+              0.85,
+              0.9
+            ]
+          },
+          "Ag": {
+            "value": 80,
+            "unit": "percent",
+            "provenance": "synthetic",
+            "basis": "incoming_stage_metal",
+            "triangular_fraction": [
+              0.75,
+              0.8,
+              0.85
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "multi": {
+    "version": "1",
+    "family": "HYBRID",
+    "feedstock": "whole_board",
+    "population": null,
+    "materials": [
+      "Cu",
+      "Au",
+      "Ag"
+    ],
+    "boundary": "feed through purification",
+    "assumptions": "Hypothetical incoming metal fractions. Independent of composition, mass and other efficiencies.",
+    "id": "multi",
+    "display_name": "Three-stage hybrid",
+    "stages": [
+      {
+        "id": "mechanical",
+        "incoming": "feed",
+        "selected": "concentrate",
+        "product": "intermediate_concentrate",
+        "efficiencies": {
+          "Cu": {
+            "value": 95,
+            "unit": "percent",
+            "provenance": "synthetic",
+            "basis": "incoming_stage_metal"
+          },
+          "Au": {
+            "value": 96,
+            "unit": "percent",
+            "provenance": "synthetic",
+            "basis": "incoming_stage_metal"
+          },
+          "Ag": {
+            "value": 93,
+            "unit": "percent",
+            "provenance": "synthetic",
+            "basis": "incoming_stage_metal"
+          }
+        }
+      },
+      {
+        "id": "extraction",
+        "incoming": "concentrate",
+        "selected": "extract",
+        "product": "extracted_fraction",
+        "efficiencies": {
+          "Cu": {
+            "value": 92,
+            "unit": "percent",
+            "provenance": "synthetic",
+            "basis": "incoming_stage_metal"
+          },
+          "Au": {
+            "value": 90,
+            "unit": "percent",
+            "provenance": "synthetic",
+            "basis": "incoming_stage_metal"
+          },
+          "Ag": {
+            "value": 88,
+            "unit": "percent",
+            "provenance": "synthetic",
+            "basis": "incoming_stage_metal"
+          }
+        }
+      },
+      {
+        "id": "purification",
+        "incoming": "extract",
+        "selected": "product",
+        "product": "refined_material",
+        "efficiencies": {
+          "Cu": {
+            "value": 98,
+            "unit": "percent",
+            "provenance": "synthetic",
+            "basis": "incoming_stage_metal"
+          },
+          "Au": {
+            "value": 97,
+            "unit": "percent",
+            "provenance": "synthetic",
+            "basis": "incoming_stage_metal"
+          },
+          "Ag": {
+            "value": 96,
+            "unit": "percent",
+            "provenance": "synthetic",
+            "basis": "incoming_stage_metal"
+          }
+        }
+      }
+    ]
+  }
+}

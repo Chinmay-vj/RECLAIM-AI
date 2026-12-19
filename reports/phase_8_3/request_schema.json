@@ -1,0 +1,145 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "operating_mode": {
+      "default": "SCIENTIFIC",
+      "enum": [
+        "SCIENTIFIC",
+        "REVIEW"
+      ],
+      "title": "Operating Mode",
+      "type": "string"
+    },
+    "acknowledge_illustrative": {
+      "default": false,
+      "title": "Acknowledge Illustrative",
+      "type": "boolean"
+    },
+    "estimation_input": {
+      "default": "jung",
+      "enum": [
+        "jung",
+        "partial"
+      ],
+      "title": "Estimation Input",
+      "type": "string"
+    },
+    "physical_id": {
+      "default": "memory-board",
+      "enum": [
+        "memory-board",
+        "capacitor"
+      ],
+      "title": "Physical Id",
+      "type": "string"
+    },
+    "mass_g": {
+      "default": 1000,
+      "exclusiveMinimum": 0,
+      "maximum": 1000000,
+      "title": "Mass G",
+      "type": "integer"
+    },
+    "route": {
+      "default": "joint",
+      "enum": [
+        "joint",
+        "multi",
+        "partial",
+        "unknown",
+        "none"
+      ],
+      "title": "Route",
+      "type": "string"
+    },
+    "price_set": {
+      "default": "arduino-2023-EUR",
+      "enum": [
+        "arduino-2023-EUR",
+        "partial",
+        "none"
+      ],
+      "title": "Price Set",
+      "type": "string"
+    },
+    "financial": {
+      "default": "none",
+      "enum": [
+        "profit",
+        "missing",
+        "none"
+      ],
+      "title": "Financial",
+      "type": "string"
+    },
+    "benchmark": {
+      "default": "none",
+      "enum": [
+        "mechanical-study",
+        "none"
+      ],
+      "title": "Benchmark",
+      "type": "string"
+    },
+    "iterations": {
+      "default": 0,
+      "enum": [
+        0,
+        200000
+      ],
+      "title": "Iterations",
+      "type": "integer"
+    },
+    "seed": {
+      "const": 42,
+      "default": 42,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "requested": {
+      "default": [
+        "contained",
+        "recovery",
+        "valuation",
+        "financial",
+        "benchmark",
+        "objectives"
+      ],
+      "items": {
+        "enum": [
+          "contained",
+          "recovery",
+          "valuation",
+          "financial",
+          "benchmark",
+          "uncertainty",
+          "objectives"
+        ],
+        "type": "string"
+      },
+      "title": "Requested",
+      "type": "array"
+    },
+    "fractions": {
+      "default": [],
+      "items": {
+        "enum": [
+          "Cu",
+          "Au",
+          "Ag"
+        ],
+        "type": "string"
+      },
+      "title": "Fractions",
+      "type": "array"
+    },
+    "provenance": {
+      "const": "pinned",
+      "default": "pinned",
+      "title": "Provenance",
+      "type": "string"
+    }
+  },
+  "title": "Request",
+  "type": "object"
+}
