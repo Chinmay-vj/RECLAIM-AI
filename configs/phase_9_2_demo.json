@@ -1,0 +1,230 @@
+{
+  "classification": "Illustrative test thresholds only",
+  "demos": {
+    "baseline": {
+      "mode": "MAX_PROFIT",
+      "target": "BALANCED",
+      "x": [
+        0.5,
+        0
+      ],
+      "limits": {}
+    },
+    "profit": {
+      "mode": "MAX_PROFIT",
+      "target": "GOLD",
+      "x": [
+        0.5,
+        1,
+        0
+      ],
+      "limits": {}
+    },
+    "resource-efficient": {
+      "mode": "RESOURCE_EFFICIENT_PROFIT",
+      "target": "BALANCED",
+      "x": [
+        0.7,
+        0.2
+      ],
+      "limits": {}
+    },
+    "gold": {
+      "mode": "TARGET_METAL_RECOVERY",
+      "target": "GOLD",
+      "x": [
+        0.5,
+        1,
+        0
+      ],
+      "limits": {}
+    },
+    "copper": {
+      "mode": "TARGET_METAL_RECOVERY",
+      "target": "COPPER",
+      "x": [
+        0.5,
+        1,
+        0
+      ],
+      "limits": {}
+    },
+    "silver": {
+      "mode": "TARGET_METAL_RECOVERY",
+      "target": "SILVER",
+      "x": [
+        0.5,
+        1,
+        0
+      ],
+      "limits": {}
+    },
+    "balanced": {
+      "mode": "BALANCED_RECOVERY",
+      "target": "BALANCED",
+      "x": [
+        0.7,
+        0.2
+      ],
+      "limits": {}
+    },
+    "custom": {
+      "mode": "CUSTOM",
+      "target": "GOLD",
+      "x": [
+        0.7,
+        0.8,
+        0.2
+      ],
+      "limits": {
+        "min_cu_recovery": 0.85
+      },
+      "objectives": [
+        "operating_profit",
+        "selected_metal_recovery",
+        "balanced_recovery",
+        "resource_burden"
+      ]
+    },
+    "gain-cap": {
+      "mode": "RESOURCE_EFFICIENT_PROFIT",
+      "target": "BALANCED",
+      "x": [
+        0.7,
+        0.2
+      ],
+      "limits": {
+        "min_profit_gain_eur": 1,
+        "max_resource_burden": 100
+      }
+    },
+    "gold-budget": {
+      "mode": "RESOURCE_EFFICIENT_PROFIT",
+      "target": "BALANCED",
+      "x": [
+        0.7,
+        0.2
+      ],
+      "limits": {
+        "min_au_recovery": 0.9,
+        "max_expenditure_eur": 25
+      }
+    },
+    "cu-ag": {
+      "mode": "RESOURCE_EFFICIENT_PROFIT",
+      "target": "BALANCED",
+      "x": [
+        0.7,
+        0.2
+      ],
+      "limits": {
+        "min_cu_recovery": 0.9,
+        "min_ag_recovery": 0.8
+      }
+    },
+    "preserve": {
+      "mode": "RESOURCE_EFFICIENT_PROFIT",
+      "target": "BALANCED",
+      "x": [
+        0.7,
+        0.2
+      ],
+      "limits": {
+        "min_profit_gain_eur": 0
+      }
+    },
+    "reduce": {
+      "mode": "RESOURCE_EFFICIENT_PROFIT",
+      "target": "BALANCED",
+      "x": [
+        0.25,
+        0
+      ],
+      "limits": {
+        "min_burden_reduction": 5
+      }
+    },
+    "feasibility": {
+      "mode": "RESOURCE_EFFICIENT_PROFIT",
+      "target": "BALANCED",
+      "x": [
+        0.7,
+        0.2
+      ],
+      "limits": {
+        "min_profit_eur": 20,
+        "max_resource_burden": 120,
+        "min_balanced_recovery": 0.8
+      }
+    },
+    "economic": {
+      "mode": "RESOURCE_EFFICIENT_PROFIT",
+      "target": "BALANCED",
+      "x": [
+        0.7,
+        0.2
+      ],
+      "limits": {
+        "max_expenditure_eur": 23
+      }
+    },
+    "resource": {
+      "mode": "RESOURCE_EFFICIENT_PROFIT",
+      "target": "BALANCED",
+      "x": [
+        0.7,
+        0.2
+      ],
+      "limits": {
+        "max_resource_burden": 100
+      }
+    },
+    "recovery": {
+      "mode": "RESOURCE_EFFICIENT_PROFIT",
+      "target": "BALANCED",
+      "x": [
+        0.7,
+        0.2
+      ],
+      "limits": {
+        "min_cu_recovery": 0.95
+      }
+    },
+    "infeasible": {
+      "mode": "RESOURCE_EFFICIENT_PROFIT",
+      "target": "BALANCED",
+      "x": [
+        0.7,
+        0.2
+      ],
+      "limits": {
+        "min_profit_eur": 50
+      }
+    },
+    "zero": {
+      "mode": "RESOURCE_EFFICIENT_PROFIT",
+      "target": "BALANCED",
+      "x": [
+        0.7,
+        0.2
+      ],
+      "limits": {
+        "max_expenditure_eur": 0,
+        "min_profit_eur": 0
+      }
+    },
+    "equality": {
+      "mode": "RESOURCE_EFFICIENT_PROFIT",
+      "target": "BALANCED",
+      "x": [
+        0.5,
+        0
+      ],
+      "limits": {
+        "max_expenditure_eur": 23,
+        "max_resource_burden": 100,
+        "min_ag_recovery": 0.8
+      }
+    }
+  }
+}

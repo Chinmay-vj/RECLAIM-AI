@@ -1,0 +1,133 @@
+{
+  "version": "9.5-v1",
+  "classification": "ILLUSTRATIVE_SYNTHETIC_RESPONSE",
+  "prior": "24f762af3593c987025640878693261fcdf35a9e8a850cbf96d38b765d5815f5",
+  "validation": "a1e42b60740b0f89d2a5d476fd9876c8c2642722430912f326bd9460f4072f1f",
+  "primary": "200000 validation rows only. Scope before scoring, preference weights and vector normalization. No imputation, no ranking if empty, unsupported, unresolved or no positive-weight contrast.",
+  "profiles": {
+    "BALANCED": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "PROFIT_ORIENTED": [
+      0.55,
+      0.15,
+      0.1,
+      0.2
+    ],
+    "RECOVERY_ORIENTED": [
+      0.15,
+      0.55,
+      0.15,
+      0.15
+    ],
+    "RESOURCE_EFFICIENT": [
+      0.2,
+      0.2,
+      0.5,
+      0.1
+    ],
+    "RISK_AVERSE": [
+      0.2,
+      0.15,
+      0.15,
+      0.5
+    ]
+  },
+  "CUSTOM": "four finite nonnegative weights with positive sum",
+  "criteria": [
+    "operating_profit",
+    "balanced_recovery",
+    "resource_burden",
+    "cvar05"
+  ],
+  "targets": [
+    "Au",
+    "Cu",
+    "Ag"
+  ],
+  "target_profile": "RECOVERY_ORIENTED, replace recovery axis only",
+  "normalizations": [
+    "vector",
+    "minmax",
+    "reference"
+  ],
+  "reference": "Frozen 19-row observed min/max scaling, scope-specific ideals. Exploratory, no physical monetary bounds inferred.",
+  "data": "Benefit minmax, entropy 1+sum(p log p)/log(m); CRITIC sample SD times sum(1-Pearson), unavailable if undefined or zero information. Compare recomputed and frozen unrestricted weights.",
+  "hybrid": "alpha preference + (1-alpha) data",
+  "alpha": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "reductions": {
+    "without_tail": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "without_mean": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "grouped": [
+      1,
+      2,
+      2,
+      1
+    ]
+  },
+  "correlation": 0.9,
+  "constant_relative": 1e-14,
+  "near_constant_relative": 0.0001,
+  "tie": 1e-12,
+  "tie_rule": "descending adjacent gap <= tolerance, shared competition ranks and physical ID presentation. Fractional winner and top-three slots, split tied pairs.",
+  "scalar_tolerance": 1e-10,
+  "near": "descriptive only: absolute score gap <= .01. Report independent economic context EUR .01 separately, no equivalence inferred from score.",
+  "seed": 950501,
+  "generator": "PCG64 SeedSequence children 0 global, 1-5 profiles in config order, 6 paired diagnostic",
+  "global_n": 100000,
+  "local_n": 10000,
+  "local_concentration": 100,
+  "global_distribution": "Dirichlet ones",
+  "lattice_denominator": 20,
+  "grid_steps": 100,
+  "batch": 2000,
+  "sensitivity": "All five nonempty scopes, proportional one-axis grids for all five profiles. All candidate removals and one synthetic dominated insertion, reduced criteria, data methods, frozen data and normalizations versus nominal. Shared survivors only, tau-b, Spearman, overlap, reversals and displacement.",
+  "diagnostics": "All 50 frozen models on unrestricted set plus recomputed pointwise 90 diagnostic. Matched extension profit/CVaR only. 200 paired whole-row resamples of primary stored profits and balanced recovery across all 19, deterministic burden. Frozen scopes, no physical simulations.",
+  "bootstrap": 200,
+  "acceptance": "Pinned historical evidence, scope counts, valid identities, scalar tolerance, dominance, frequency conservation, deterministic replay, regression, response and handoff. No stability threshold.",
+  "experiments": [
+    "BALANCED",
+    "PROFIT_ORIENTED",
+    "RECOVERY_ORIENTED",
+    "RESOURCE_EFFICIENT",
+    "RISK_AVERSE",
+    "baseline_resource",
+    "empirical_0.9",
+    "point_0.9",
+    "family_0.9",
+    "empty 95",
+    "empty 99",
+    "Au",
+    "Cu",
+    "Ag",
+    "entropy",
+    "critic",
+    "hybrids",
+    "normalizations",
+    "redundancy",
+    "global",
+    "local",
+    "removals",
+    "historical sensitivity",
+    "near alternatives"
+  ]
+}

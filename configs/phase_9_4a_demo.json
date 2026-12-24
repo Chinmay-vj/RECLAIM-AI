@@ -1,0 +1,14 @@
+﻿{
+  "protocol": "uncertainty94-v1",
+  "classification": "ILLUSTRATIVE_SYNTHETIC_RESPONSE",
+  "candidate_chunk": 8,
+  "scenario_chunk": 1024,
+  "memory_MiB": 1024,
+  "streams": {"smoke": 94001, "historical": 42, "panel": 94003, "sensitivity": 94005, "profile": 94006},
+  "draws": {"smoke": 1000, "historical": 200000, "panel": 100000, "sensitivity": 4096, "profile": 10000},
+  "prefixes": [10000, 25000, 50000, 100000],
+  "convergence": {"mean_relative": 0.002, "tail_relative": 0.005, "gain_absolute_EUR": 0.01, "frequency_absolute": 0.002, "consecutive": 2},
+  "weights": [0, 0.25, 0.5, 0.75, 1],
+  "factors": [0.8, 0.9, 1, 1.1, 1.2],
+  "tolerance": 1e-10
+}

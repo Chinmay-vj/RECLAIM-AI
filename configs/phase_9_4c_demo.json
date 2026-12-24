@@ -1,0 +1,170 @@
+{
+  "version": "9.4C-v1",
+  "classification": "ILLUSTRATIVE_SYNTHETIC_RESPONSE",
+  "primary": 200000,
+  "checkpoints": [
+    25000,
+    50000,
+    100000,
+    200000
+  ],
+  "expansion": {
+    "cap": 400000,
+    "rule": "If any required metric unresolved or any GOLD family interval straddles a threshold at 200k, append the next 200k stream rows for all 19 once. Diagnostic only. Never replace primary conclusions."
+  },
+  "seed": 947101,
+  "bootstrap_seed": 947102,
+  "diagnostic_seed": 947103,
+  "bootstrap": [
+    "A",
+    "C",
+    "D",
+    "R1",
+    "R3",
+    "I",
+    "HR"
+  ],
+  "replicates": 1000,
+  "pilot": 10,
+  "bootstrap_method": "paired IID rows PCG64, block of 25 replicates, percentile 95%, exploratory",
+  "primary_endpoints": [
+    "mean EUR/batch",
+    "lower CVaR .05 EUR/batch",
+    "joint GOLD E10"
+  ],
+  "secondary": [
+    "CVaR .01 .10",
+    "marginals",
+    "profit EUR/kg",
+    "tracked g",
+    "recovery fractions",
+    "burden index",
+    "diagnostic models"
+  ],
+  "tails": [
+    0.01,
+    0.05,
+    0.1
+  ],
+  "levels": [
+    0.9,
+    0.95,
+    0.99
+  ],
+  "primary_level": 0.95,
+  "precision": {
+    "profit": [
+      0.002,
+      0.015
+    ],
+    "tail": [
+      0.005,
+      0.03
+    ],
+    "joint": [
+      0.002,
+      0.0025
+    ],
+    "I_cost": [
+      0.002,
+      0.0025
+    ]
+  },
+  "precision_rule": "Final two successive relative changes (absolute for probabilities or previous magnitude <1e-8), plus maximum 95% half-width. Normal mean and CVaR influence SE, two-sided exact CP for probabilities. Monitor profit and CVaR5 all, joint GOLD, expenditure pass I.",
+  "alpha": 0.05,
+  "families": "Two prespecified separate 5% families at 200k only. Six paired two-sided asymptotic Wald tests with Holm adjustment, simultaneous Bonferroni normal intervals. GOLD joint probabilities exact CP two-sided Bonferroni across GOLD decisions, same intervals for all thresholds. No cross-family error claim. Also one-sided 95% pointwise bounds. Other analyses exploratory.",
+  "pairs": [
+    [
+      "R1",
+      "A",
+      "profit"
+    ],
+    [
+      "R1",
+      "C",
+      "profit"
+    ],
+    [
+      "R3",
+      "A",
+      "tail"
+    ],
+    [
+      "R3",
+      "R1",
+      "tail"
+    ],
+    [
+      "D",
+      "A",
+      "profit"
+    ],
+    [
+      "HR",
+      "I",
+      "joint"
+    ]
+  ],
+  "exploratory": [
+    [
+      "R3",
+      "C",
+      "tail"
+    ],
+    [
+      "R1",
+      "C",
+      "tail"
+    ],
+    [
+      "R1",
+      "R3",
+      "profit"
+    ]
+  ],
+  "practical": {
+    "EUR": 0.01,
+    "probability": 0.002,
+    "meaning": "Illustrative relevance margins based on historical paired gain and probability change tolerances. Equivalence requires simultaneous interval inside margins."
+  },
+  "thresholds": [
+    [
+      24,
+      24.5,
+      25,
+      25.5,
+      26
+    ],
+    [
+      22,
+      22.5,
+      23,
+      23.5,
+      24
+    ],
+    [
+      110,
+      115,
+      120,
+      125,
+      130
+    ],
+    [
+      0.83,
+      0.84,
+      0.85,
+      0.86,
+      0.87
+    ]
+  ],
+  "sensitivity": "All Phase 9.4A profiles and all historical blend weights, primary rows only, nominal profile for blends, all finalists, Pareto R4 R6 R8 R9",
+  "tol": 1e-10,
+  "acceptance": "Pinned upstream, unchanged decisions, exact prefixes, residuals <= tolerance, pattern identities, monotonicity, valid receipts, tests, decision masks and schema. Block unresolved required criteria. No optimization, weights or ranking.",
+  "outputs": [
+    "validation_results",
+    "convergence_analysis",
+    "decision_evidence_matrix",
+    "phase_9_5_handoff",
+    "artifact_fingerprints"
+  ]
+}

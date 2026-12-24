@@ -1,0 +1,42 @@
+{
+  "version": "barmo-9.3a",
+  "grid": [
+    11,
+    21,
+    51
+  ],
+  "conditional_high": 101,
+  "powers": [
+    10,
+    12,
+    14,
+    16
+  ],
+  "seeds": [
+    42,
+    7,
+    19,
+    73,
+    101
+  ],
+  "matched": [
+    {
+      "2": 32,
+      "3": 8
+    },
+    {
+      "2": 64,
+      "3": 16
+    }
+  ],
+  "matched_seed": 137,
+  "chunk": 16384,
+  "stability": {
+    "profit_eur_per_kg": 0.01,
+    "recovery": 0.0001,
+    "burden": 0.1,
+    "absolute_hypervolume": 0.0001
+  },
+  "high_rule": "Run 101 if any E1-E10 medium to fine change exceeds its threshold. Stop there and disclose unresolved changes.",
+  "reference": 1.1
+}

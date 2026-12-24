@@ -1,0 +1,145 @@
+{
+  "version": "9.1.0",
+  "coefficients": {
+    "strength": {
+      "id": "strength",
+      "value": 1,
+      "group": "intensity",
+      "role": "log odds per intensity",
+      "rationale": "Unit slope shared by all metals",
+      "units": "dimensionless",
+      "classification": "ILLUSTRATIVE_SYNTHETIC_RESPONSE",
+      "calibration": "uncalibrated",
+      "range": [
+        0.5,
+        1.5
+      ]
+    },
+    "tilt": {
+      "id": "tilt",
+      "value": 0.6,
+      "group": "selectivity",
+      "role": "selected log odds per priority",
+      "rationale": "Moderate shift below full intensity slope",
+      "units": "dimensionless",
+      "classification": "ILLUSTRATIVE_SYNTHETIC_RESPONSE",
+      "calibration": "uncalibrated",
+      "range": [
+        0.3,
+        0.9
+      ]
+    },
+    "coupling": {
+      "id": "coupling",
+      "value": 0.5,
+      "group": "selectivity",
+      "role": "opposing fraction per other metal",
+      "rationale": "Split the reference tilt equally across two alternatives",
+      "units": "dimensionless",
+      "classification": "ILLUSTRATIVE_SYNTHETIC_RESPONSE",
+      "calibration": "uncalibrated",
+      "range": [
+        0.25,
+        0.75
+      ]
+    },
+    "rate": {
+      "id": "rate",
+      "value": 1,
+      "group": "residual",
+      "role": "exponential rate per effort",
+      "rationale": "One characteristic interval across the unit domain",
+      "units": "dimensionless",
+      "classification": "ILLUSTRATIVE_SYNTHETIC_RESPONSE",
+      "calibration": "uncalibrated",
+      "range": [
+        0.5,
+        1.5
+      ]
+    },
+    "cost_i": {
+      "id": "cost_i",
+      "value": 0.4,
+      "group": "cost",
+      "role": "processing multiplier on centered squared intensity",
+      "rationale": "Partial variable share preserves processing overhead",
+      "units": "dimensionless",
+      "classification": "ILLUSTRATIVE_SYNTHETIC_RESPONSE",
+      "calibration": "uncalibrated",
+      "range": [
+        0.2,
+        0.6
+      ]
+    },
+    "cost_p": {
+      "id": "cost_p",
+      "value": 0.5,
+      "group": "cost",
+      "role": "processing multiplier on squared priority displacement",
+      "rationale": "Symmetric specialization effort",
+      "units": "dimensionless",
+      "classification": "ILLUSTRATIVE_SYNTHETIC_RESPONSE",
+      "calibration": "uncalibrated",
+      "range": [
+        0.25,
+        0.75
+      ]
+    },
+    "cost_r": {
+      "id": "cost_r",
+      "value": 0.5,
+      "group": "cost",
+      "role": "processing multiplier on squared reprocessing",
+      "rationale": "Partial repeat of the processing service",
+      "units": "dimensionless",
+      "classification": "ILLUSTRATIVE_SYNTHETIC_RESPONSE",
+      "calibration": "uncalibrated",
+      "range": [
+        0.25,
+        0.75
+      ]
+    },
+    "burden_i": {
+      "id": "burden_i",
+      "value": 0.4,
+      "group": "burden",
+      "role": "linear intensity weight",
+      "rationale": "Partial throughput exposure",
+      "units": "dimensionless",
+      "classification": "ILLUSTRATIVE_SYNTHETIC_RESPONSE",
+      "calibration": "uncalibrated",
+      "range": [
+        0.2,
+        0.6
+      ]
+    },
+    "burden_p": {
+      "id": "burden_p",
+      "value": 0.2,
+      "group": "burden",
+      "role": "absolute priority displacement weight",
+      "rationale": "Smaller exposure for redirection",
+      "units": "dimensionless",
+      "classification": "ILLUSTRATIVE_SYNTHETIC_RESPONSE",
+      "calibration": "uncalibrated",
+      "range": [
+        0.1,
+        0.3
+      ]
+    },
+    "burden_r": {
+      "id": "burden_r",
+      "value": 0.3,
+      "group": "burden",
+      "role": "linear residual effort weight",
+      "rationale": "Intermediate exposure for a partial repeat",
+      "units": "dimensionless",
+      "classification": "ILLUSTRATIVE_SYNTHETIC_RESPONSE",
+      "calibration": "uncalibrated",
+      "range": [
+        0.15,
+        0.45
+      ]
+    }
+  }
+}

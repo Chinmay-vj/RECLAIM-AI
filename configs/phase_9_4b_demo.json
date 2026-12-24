@@ -1,0 +1,60 @@
+{
+  "classification": "ILLUSTRATIVE_SYNTHETIC_RESPONSE",
+  "optimization_seed": 946001,
+  "bootstrap_seed": 946002,
+  "sobol_seed": 946003,
+  "reserved": "947000-947999 for 9.4C only",
+  "prefixes": [
+    1000,
+    10000,
+    25000
+  ],
+  "population": 32,
+  "generations": 32,
+  "seeds": [
+    7,
+    19,
+    42,
+    73,
+    101
+  ],
+  "pilot_rule": "Five seeds R4-R9 if extrapolated full five-seed multiobjective workload under 3600 s, otherwise three. R1-R3 three. 32 generations including initial population. R10 comparison only.",
+  "pool": "A-L, all challengers, E8/E9/E10 1000 each, 64 Sobol per target, 8 corners per target, I +/- .001 each control, E4-7 archive extremes where available",
+  "refinement": "anchors and up to 16 evenly profit-spaced per front plus extremes, closest 12 GOLD per threshold and 8 dominated",
+  "finalist_cap": 30,
+  "bootstrap": 400,
+  "profiles": [
+    "nominal",
+    "weaker",
+    "higher_processing",
+    "lower_reprocessing",
+    "adverse",
+    "favourable",
+    "burden_i_1.2",
+    "burden_p_1.2",
+    "burden_r_1.2"
+  ],
+  "weights": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "sensitivity_n": 10000,
+  "tail": [
+    0.01,
+    0.05,
+    0.1
+  ],
+  "primary_tail": 0.05,
+  "reliability": [
+    0.9,
+    0.95,
+    0.99
+  ],
+  "primary_screen": "one-sided 95% Clopper-Pearson lower >= .95",
+  "stopping": "fixed budget, no early stop",
+  "hv": "min coordinates -profit/40,-tail/40,-fraction,burden/200, reference 1.1",
+  "diagnostics": "10k to 25k historical tolerance .002 relative mean .005 relative tail .002 absolute probability, require two transitions"
+}

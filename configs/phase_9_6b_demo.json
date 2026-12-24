@@ -1,0 +1,10 @@
+{
+  "head": "14abd532606e6e06a5f03e9b1d2002e688a0786a",
+  "prior": "b31147827f43b88dac9254445ce2f62f8cb7442ad7b006af77371e930bef41f4",
+  "comparison": "b6e17c587b18e9f3697979b5933373cd17d43a464b035f7f741b3cd8e070c6d9",
+  "decimal": 64,
+  "repeat": 15,
+  "warmup": 3,
+  "batch": 100,
+  "schema": "9.6B-v1"
+}
